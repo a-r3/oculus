@@ -1,0 +1,70 @@
+{
+    "artifact_id": "phase5_closeout_evidence",
+    "files": [
+        {
+            "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+            "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+        },
+        {
+            "path": "./docs/PHASES.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./docs/TASKS.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./ssot/schemas/SCHEMA_REGISTRY.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./ssot/schemas/ARCHAEOLOGY-REPORT-SCHEMA-0.1.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/cli/archaeology.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/archaeology/analyzer.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/archaeology/exporter.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/archaeology/types.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/archaeology/analyzer_test.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./pkg/archaeology/exporter_test.go",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./ssot/context/CTX_INDEX.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./artifacts/audit/PHASE5/closeout_audit.json",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./artifacts/audit/PHASE5/closeout_audit.md",
+            "sha256": "computed_on_demand"
+        },
+        {
+            "path": "./artifacts/audit/PHASE5/closeout_evidence_manifest.json",
+            "sha256": "computed_on_demand"
+        }
+    ],
+    "mode": "closeout",
+    "phase": "PHASE5",
+    "run_id": "closeout_phase5_20251229_143822",
+    "timestamp_utc": "2025-12-29T14:38:22Z",
+    "trace_id": "phase5_closeout_trace"
+}

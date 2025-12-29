@@ -1,0 +1,34 @@
+{
+  "artifact_id": "gateaudit_20251229_144941",
+  "files": [
+    {
+      "path": "./docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "./scripts/phase_gate_audit.sh",
+      "sha256": "ca25ff79362f5bc8fc88e2aa0cbbbe7ea176d16bfc004f15fea49222d887747d"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/.antigravity/definitions/tool_allowlists.yaml",
+      "sha256": "86ece4d43290a8a231d1c969957ef1e4b58d85cc2769ae97553702dd5df7be0c"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/docs/SECURITY_POLICY.md",
+      "sha256": "01499081c5a0bf82518ed972c1a8fefab2ed7a3f2427a4ae2d73ac75a1e77322"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/PHASE5.yaml",
+      "sha256": "d4e90dfb5cb528b5cd9ca47fc778a15958c48ffcf3fee60db1ac40d329c30e3b"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/base.yaml",
+      "sha256": "3e26ad8848e9f9c7e068a3db5f41c21d54279352b4cb3d71ea5eac2c11535bed"
+    }
+  ],
+  "mode": "closeout",
+  "phase": "PHASE5",
+  "run_id": "gateaudit_20251229_144941",
+  "timestamp_utc": "2025-12-29T14:49:41Z",
+  "trace_id": "116d75ab2e524121"
+}

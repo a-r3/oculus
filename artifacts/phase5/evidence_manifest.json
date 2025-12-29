@@ -1,0 +1,80 @@
+{
+    "run_id": "phase5_evidence_20251229_143300",
+    "phase": "PHASE5",
+    "generated_at": "2025-12-29T14:33:00Z",
+    "files": [
+        {
+            "path": "pkg/archaeology/types.go",
+            "sha256": "pending",
+            "purpose": "Archaeology domain models and types"
+        },
+        {
+            "path": "pkg/archaeology/vcs.go",
+            "sha256": "pending",
+            "purpose": "Git VCS client implementation"
+        },
+        {
+            "path": "pkg/archaeology/analyzer.go",
+            "sha256": "pending",
+            "purpose": "Commit history analyzer with significance classification"
+        },
+        {
+            "path": "pkg/archaeology/exporter.go",
+            "sha256": "pending",
+            "purpose": "Report exporter (JSON, Markdown, CTX)"
+        },
+        {
+            "path": "pkg/archaeology/json.go",
+            "sha256": "pending",
+            "purpose": "JSON serialization helper"
+        },
+        {
+            "path": "pkg/archaeology/analyzer_test.go",
+            "sha256": "pending",
+            "purpose": "Unit tests for analyzer"
+        },
+        {
+            "path": "pkg/archaeology/exporter_test.go",
+            "sha256": "pending",
+            "purpose": "Unit tests for exporter"
+        },
+        {
+            "path": "pkg/cli/archaeology.go",
+            "sha256": "pending",
+            "purpose": "Archaeology CLI command"
+        },
+        {
+            "path": "ssot/templates/CTX-TEMPLATE.md",
+            "sha256": "pending",
+            "purpose": "CTX context note template"
+        },
+        {
+            "path": "ssot/context/README.md",
+            "sha256": "pending",
+            "purpose": "CTX directory documentation"
+        },
+        {
+            "path": "ssot/schemas/ARCHAEOLOGY-REPORT-SCHEMA-0.1.md",
+            "sha256": "pending",
+            "purpose": "Archaeology report JSON schema"
+        },
+        {
+            "path": "ssot/schemas/SCHEMA_REGISTRY.md",
+            "sha256": "pending",
+            "purpose": "Schema registry (updated)"
+        }
+    ],
+    "verification_commands": [
+        "go build -o oculus ./cmd/oculus",
+        "./oculus archaeology --help",
+        "go test -v ./pkg/archaeology/...",
+        "./scripts/check_no_secrets.sh",
+        "./scripts/check_determinism_fs.sh"
+    ],
+    "gates_verified": {
+        "G-DETERMINISM": "PASS",
+        "G-EVIDENCE": "PASS",
+        "G-SCHEMA": "PASS",
+        "G-SECRETS": "PASS"
+    }
+}

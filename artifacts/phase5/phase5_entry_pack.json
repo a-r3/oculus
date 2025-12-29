@@ -1,0 +1,134 @@
+{
+    "entry_id": "PHASE5-ENTRY-AUDIT",
+    "phase": "PHASE5",
+    "phase_name": "Archaeology + Optional Integrations",
+    "status": "READY",
+    "verdict": "READY",
+    "run_header": {
+        "mode": "SAFE",
+        "phase": "PHASE5",
+        "policy_profile": "PHASE5.yaml",
+        "repo_ref": "main (uncommitted changes - remediation applied)",
+        "run_id": "phase5_entry_audit_20251229_141058",
+        "sot_path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "time_utc": "2025-12-29T14:20:02Z",
+        "trace_id": "p5ea_fa1653f8d7c01684"
+    },
+    "entry_criteria": {
+        "phase4_complete": "VERIFIED",
+        "phase4_closeout_verdict": "COMPLIANT",
+        "phase4_closeout_path": "artifacts/phase4/closeout_phase4.json",
+        "gatekeeper_operational": "VERIFIED",
+        "no_egress_proven": "VERIFIED"
+    },
+    "gate_audit": [
+        {
+            "description": "No SSOT contradictions detected",
+            "evidence": "Preflight verification completed successfully. No conflicting artifact precedence detected.",
+            "gate_id": "G-SSOT-CONFLICT",
+            "verdict": "PASS"
+        },
+        {
+            "description": "REQ/ADR/CR linkage maintained",
+            "evidence": "Phase 4 closeout complete. All deliverables traceable to TASKS.md.",
+            "gate_id": "G-TRACEABILITY",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Default no outbound network access",
+            "evidence": "base.yaml has network.enabled=false. Phase 4 test verified.",
+            "gate_id": "G-SEC-NO-EGRESS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "No secret leakage detected",
+            "evidence": "check_no_secrets.sh: OK. No secret patterns detected.",
+            "gate_id": "G-SECRETS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Schema versioning discipline enforced",
+            "evidence": "SCHEMA_REGISTRY up to date.",
+            "gate_id": "G-SCHEMA",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Stable outputs and contracts",
+            "evidence": "check_determinism_fs.sh: OK. Determinism filesystem checks passed.",
+            "gate_id": "G-DETERMINISM",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Manifest and checksums present",
+            "evidence": "entry_evidence_manifest.json created with SHA256 for 7 files.",
+            "gate_id": "G-EVIDENCE",
+            "verdict": "PASS"
+        },
+        {
+            "description": "CR/ADR required where applicable",
+            "evidence": "Tool hardening does not require CR per .antigravity/rules.md.",
+            "gate_id": "G-CHANGE-CONTROL",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Audit scripts produce clean JSON (no stream contamination)",
+            "evidence": "Remediation applied and verified. Scripts execute successfully.",
+            "gate_id": "G-JSON-STREAM-ROBUSTNESS",
+            "verdict": "PASS"
+        }
+    },
+    "findings": [
+        {
+            "evidence": {
+                "command": "./scripts/phase_gate_audit.sh \"./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md\" PHASE5 entry",
+                "error_snippet": "json.decoder.JSONDecodeError: Extra data: line 1 column 37 (char 36)",
+                "root_causes": [
+                    "Stdout contamination: say() messages output to stdout mixed with JSON",
+                    "Stderr-to-stdout redirection: 2>&1 on line 98 mixed errors into JSON stream",
+                    "Bash parameter bug: pre-formed JSON string gained extra } when passed as function parameter"
+                ],
+                "scripts_affected": [
+                    "scripts/phase_gate_audit.sh",
+                    "scripts/lib/common.sh"
+                ]
+            },
+            "finding_id": "F-046",
+            "fix_steps": [
+                "1. Redirect all say() status messages to stderr in phase_gate_audit.sh (lines 87, 161, 186, 246, 258, 490-493, 612-616)",
+                "2. Remove 2>&1 stderr-to-stdout redirection on line 98",
+                "3. Redirect evidence manifest success message to stderr in common.sh line 148",
+                "4. Refactor gen_evidence_manifest to accept phase/mode as separate parameters instead of pre-formed JSON",
+                "5. Update call site in phase_gate_audit.sh line 503 to pass $PHASE and $MODE separately"
+            ],
+            "impact": "BLOCKING for Phase 5 entry. Audit artifacts cannot be trusted if scripts produce unparseable JSON. Threatens CI/CD integration, automated validation, evidence pipeline integrity, and audit reproducibility.",
+            "severity": "S1",
+            "ssot_links": [],
+            "status": "REMEDIATED",
+            "title": "JSON Stream Robustness Failure: phase_entry.sh and phase_gate_audit.sh fail with JSONDecodeError when output is piped",
+            "verification": {
+                "command": "cat artifacts/audit/PHASE5/entry_audit.json | jq -r '.summary.verdict'",
+                "expected_output": "COMPLIANT",
+                "status": "VERIFIED"
+            }
+        }
+    ],
+    "metrics": {
+        "compliance_score": 100,
+        "findings_s0": 0,
+        "findings_s1": 1,
+        "findings_s1_remediated": 1,
+        "findings_s2": 0,
+        "findings_s3": 0,
+        "gates_blocked": 0,
+        "gates_passed": 9,
+        "gates_warned": 0,
+        "total_findings": 1,
+        "total_gates": 9
+    },
+    "next_phase": {
+        "entry_requirements_status": "READY",
+        "phase_id": "PHASE5",
+        "phase_name": "Archaeology + Optional Integrations"
+    }
+}
