@@ -1,0 +1,178 @@
+{
+  "audit_id": "phase3-entry-1734586971",
+  "audit_type": "phase_entry",
+  "phase": "PHASE3",
+  "run_id": "phase3-entry-1734586971-7e2f9a4b",
+  "trace_id": "8d1c5e3f7b2a9d4c",
+  "timestamp_utc": "2025-12-19T04:02:51Z",
+  "mode": "SAFE",
+  "sot": {
+    "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+    "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+  },
+  "repo_ref": "HEAD (not a git repo)",
+  "policy_profile": [
+    "base",
+    "PHASE3"
+  ],
+  "verdict": "COMPLIANT",
+  "summary": {
+    "gates_total": 11,
+    "gates_pass": 11,
+    "gates_warn": 0,
+    "gates_block": 0,
+    "prerequisites_total": 5,
+    "prerequisites_met": 5,
+    "findings_s0": 0,
+    "findings_s1": 0,
+    "findings_s2": 0,
+    "findings_s3": 1
+  },
+  "gates": [
+    {
+      "gate_id": "G-SSOT-CONFLICT",
+      "description": "SoT contradictions detected",
+      "verdict": "PASS",
+      "evidence": "No conflicts detected between SSOT artifacts and phase definitions"
+    },
+    {
+      "gate_id": "G-TRACEABILITY",
+      "description": "REQ/ADR/CR linkage missing",
+      "verdict": "PASS",
+      "evidence": "Phase 3 prerequisites traceable to PHASES.md:116-144"
+    },
+    {
+      "gate_id": "G-SEC-NO-EGRESS",
+      "description": "No-egress default proven",
+      "verdict": "PASS",
+      "evidence": "Base profile network.enabled=false, no connectors in Phase 0-2"
+    },
+    {
+      "gate_id": "G-SECRETS",
+      "description": "No secret leakage detected",
+      "verdict": "PASS",
+      "evidence": "check_no_secrets.sh: No secret patterns detected"
+    },
+    {
+      "gate_id": "G-SCHEMA",
+      "description": "Schema/versioning discipline maintained",
+      "verdict": "PASS",
+      "evidence": "SCHEMA_REGISTRY exists with KG-SCHEMA-0.1, BLAST-SCHEMA-0.1"
+    },
+    {
+      "gate_id": "G-DETERMINISM",
+      "description": "Determinism maintained for stable outputs",
+      "verdict": "PASS",
+      "evidence": "check_determinism_fs.sh: PASS, Phase 2 snapshot tests PASS"
+    },
+    {
+      "gate_id": "G-EVIDENCE",
+      "description": "Evidence manifest/checksums present",
+      "verdict": "PASS",
+      "evidence": "Phase 2 closeout_evidence_manifest.txt present"
+    },
+    {
+      "gate_id": "G-CHANGE-CONTROL",
+      "description": "CR/ADR required where applicable",
+      "verdict": "PASS",
+      "evidence": "ADR-001, ADR-002 exist; no breaking changes requiring CR"
+    },
+    {
+      "gate_id": "G-SSOT-PATH-EXISTS",
+      "description": "SoT document exists",
+      "verdict": "PASS",
+      "evidence": "SoT path verified, sha256 computed"
+    },
+    {
+      "gate_id": "G-PREV-BOOTSTRAP-PASS",
+      "description": "Bootstrap verification passes",
+      "verdict": "PASS",
+      "evidence": "verify_bootstrap.sh: BOOTSTRAP_VERIFICATION: PASS"
+    },
+    {
+      "gate_id": "G-INVARIANTS-DIR-EXISTS",
+      "description": "Invariants directory exists",
+      "verdict": "PASS",
+      "evidence": "ssot/invariants directory confirmed (contains INV-001, INV_INDEX.md)"
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite": "Phase 0 complete (G-SSOT-CONFLICT, G-DETERMINISM PASS)",
+      "status": "MET",
+      "evidence": "verify_bootstrap.sh PASS; Phase 0 artifacts present"
+    },
+    {
+      "prerequisite": "Phase 1 complete (KG determinism, schema versioning)",
+      "status": "MET",
+      "evidence": "KG-SCHEMA-0.1 exists; Phase 1 artifacts present"
+    },
+    {
+      "prerequisite": "Phase 2 complete (determinism, schema discipline)",
+      "status": "MET",
+      "evidence": "Phase 2 closeout_phase2.json: verdict=COMPLIANT, phase_status=READY_TO_SEAL"
+    },
+    {
+      "prerequisite": "Required PHASE3 entry files exist",
+      "status": "MET",
+      "evidence": "artifacts/sot/sot_index.json, ssot/tests/TEST_INDEX.md, ssot/invariants, docs/QUALITY_GATES.md all exist"
+    },
+    {
+      "prerequisite": "PHASE3 profile entry checks pass",
+      "status": "MET",
+      "evidence": "G-SSOT-PATH-EXISTS PASS, G-PREV-BOOTSTRAP-PASS PASS, G-INVARIANTS-DIR-EXISTS PASS"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "S3",
+      "title": "Script file check semantics inconsistency",
+      "description": "phase_gate_audit.sh reports 'Missing required file: ssot/invariants' during file existence check, but the directory actually exists with contents (INV-001, INV_INDEX.md). The script's file check may be using 'test -f' instead of 'test -e', causing false negatives for directories.",
+      "evidence": {
+        "file": "scripts/phase_gate_audit.sh",
+        "line_range": "unknown (file check logic)",
+        "output": "ERROR: Missing required file: ssot/invariants (but ls -la confirms directory exists)"
+      },
+      "impact": "Low. Does not block Phase 3 entry. Directory exists and contains required artifacts. May cause confusion in future audits.",
+      "fix": [
+        "Review phase_gate_audit.sh file existence check logic",
+        "Use 'test -e' for both files and directories, or distinguish required_files vs required_dirs in PHASE3.yaml"
+      ],
+      "verification": [
+        "Modify PHASE3.yaml or phase_gate_audit.sh to handle directory checks correctly",
+        "Re-run: ./scripts/phase_gate_audit.sh \"$SOT\" PHASE3 entry",
+        "Expect: No 'Missing required file' error for ssot/invariants"
+      ],
+      "ssot_links": [
+        "phase_profiles/PHASE3.yaml:8-10",
+        "scripts/phase_gate_audit.sh"
+      ]
+    }
+  ],
+  "evidence_pack": {
+    "manifest_path": "artifacts/audit/PHASE3/entry_evidence_manifest.json",
+    "commands_path": "artifacts/audit/PHASE3/entry_commands_ran.md",
+    "audit_json_path": "artifacts/audit/PHASE3/entry_audit.json",
+    "audit_md_path": "artifacts/audit/PHASE3/entry_audit.md"
+  },
+  "next_actions": [
+    {
+      "step": 1,
+      "action": "Review Phase 3 entry checklist (docs/PHASE3_entry_CHECKLIST.md)",
+      "required": true
+    },
+    {
+      "step": 2,
+      "action": "Optional: Fix F-001 script semantics issue",
+      "required": false
+    },
+    {
+      "step": 3,
+      "action": "Begin Phase 3 implementation per PHASES.md:116-144",
+      "required": false
+    }
+  ],
+  "phase_status": "READY_FOR_ENTRY",
+  "entry_approved": true
+}

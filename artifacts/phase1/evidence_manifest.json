@@ -1,0 +1,59 @@
+{
+    "artifacts": [
+        {
+            "artifact_type": "schema",
+            "path": "ssot/schemas/KG-SCHEMA-0.1.md",
+            "sha256": "f5d416dae0da436b3c44a1659d16a12e3a184048a01c58173d1a711363757676"
+        },
+        {
+            "artifact_type": "schema_registry",
+            "path": "ssot/schemas/SCHEMA_REGISTRY.md",
+            "sha256": "3cd436927e4fe5d2360a71a18cd0945868a9d23a2ee89744cae1aeffe3b48123"
+        },
+        {
+            "artifact_type": "spec",
+            "path": "ssot/specs/SPEC-001-kg-indexer-mvp-spec.md",
+            "sha256": "53faf890ee5d27fb863b65f4d9731f9512dce9ec566673f03896e56199043a53"
+        },
+        {
+            "artifact_type": "spec_index",
+            "path": "ssot/specs/SPEC_INDEX.md",
+            "sha256": "1d12a994284572cc9ae5249608e812633bc42c6bb67e70f102c907d581d42cb1"
+        },
+        {
+            "artifact_type": "testcase",
+            "path": "ssot/tests/TC-001-kg-index-snapshot-determinism.md",
+            "sha256": "454e9e244bed29b05411f7e3a9d03cde56cb40cf73ea5649e8656fc28c0572cd"
+        },
+        {
+            "artifact_type": "test_index",
+            "path": "ssot/tests/TEST_INDEX.md",
+            "sha256": "116c52c8b251cd62b8ec59ec74679eff9ebd1ded095a3958c699cd8677a57c7a"
+        },
+        {
+            "artifact_type": "task",
+            "path": "ssot/tasks/TASK-001-define-kg-schema-v0-1.md",
+            "sha256": "8cde77ab8084073a6a5b14b031b6faa685ac1b7d0b4349b91aa04002c9050f24"
+        },
+        {
+            "artifact_type": "task",
+            "path": "ssot/tasks/TASK-002-write-kg-indexer-mvp-spec.md",
+            "sha256": "c2bfc7c6fb13096acea56199bc2380846a4f7cf17610d9514e2e8cbda08f5367"
+        },
+        {
+            "artifact_type": "task",
+            "path": "ssot/tasks/TASK-003-add-determinism-testcase.md",
+            "sha256": "6ea0ceb3c095e9aad2be2c6928b3ad09d5260b0ea8710d682d5a10cd9642a07f"
+        },
+        {
+            "artifact_type": "task_index",
+            "path": "ssot/tasks/TASK_INDEX.md",
+            "sha256": "d904c09128dd327ce6a2fac9dc09574e0d51f353c90474b40209a4cd506e23bd"
+        }
+    ],
+    "computed_at_utc": "2025-12-18T23:50:56Z",
+    "evidence_type": "phase1_kickoff",
+    "kickoff_id": "phase1-kickoff-001",
+    "manifest_version": "1.0",
+    "run_id": "phase1-kickoff-20251218-235056"
+}

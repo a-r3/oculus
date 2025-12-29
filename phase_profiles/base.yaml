@@ -1,0 +1,53 @@
+version: 1
+description: >
+  Base profile for scripts/phase_gate_audit.sh.
+  Provides common configuration and reusable checks inherited by all phases.
+
+common:
+  required_roots:
+    - ssot
+    - .antigravity
+    - docs
+  evidence_hash: sha256
+
+# Common pre-checks (can be inherited by phases via reference)
+# Not executed automatically - phases must explicitly include them
+common_checks:
+  tools:
+    - id: G-COMMON-TOOLS
+      type: cmd
+      cmd: ./scripts/ensure_tools.sh
+      expected_rc: 0
+      severity_on_fail: S1
+      ssot_basis: "REQ-NFR-006 from DOC-01"
+  
+  bootstrap:
+    - id: G-COMMON-BOOTSTRAP
+      type: cmd
+      cmd: ./scripts/verify_bootstrap.sh "$SOT"
+      expected_rc: 0
+      severity_on_fail: S1
+      ssot_basis: "Phase 0 must remain valid (PHASES.md)"
+  
+  determinism_fs:
+    - id: G-COMMON-DETERMINISM-FS
+      type: cmd
+      cmd: ./scripts/check_determinism_fs.sh
+      expected_rc: 0
+      severity_on_fail: S2
+      ssot_basis: "REQ-NFR-003 determinism requirements"
+  
+  secrets:
+    - id: G-COMMON-SECRETS
+      type: cmd
+      cmd: ./scripts/check_no_secrets.sh
+      expected_rc: 0
+      severity_on_fail: S0
+      ssot_basis: "SECURITY_POLICY.md secret scanning requirement"
+
+# Note: Phases should reference these in their checks[] arrays where applicable
+# Example in a phase profile:
+#   checks:
+#     - $ref: '#/common_checks/tools'
+#     - $ref: '#/common_checks/bootstrap'
+#     - ... phase-specific checks ...

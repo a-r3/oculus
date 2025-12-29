@@ -1,0 +1,137 @@
+{
+    "adr_required": false,
+    "anti_patterns_detected": [],
+    "audit_id": "phase1-entry-audit-001",
+    "audit_type": "phase_entry",
+    "blockers": [],
+    "evidence_manifest_path": "artifacts/audit/phase1_entry_evidence_manifest.json",
+    "findings": [
+        {
+            "evidence": {
+                "command": "which git && git rev-parse --is-inside-work-tree 2>&1",
+                "output": "fatal: not a git repository (or any of the parent directories): .git",
+                "timestamp_utc": "2025-12-18T22:21:28Z"
+            },
+            "finding_id": "F-P1E-001",
+            "fix": {
+                "remediation_required": false,
+                "steps": [
+                    "Optional: Initialize git repository with `git init`",
+                    "Optional: Add .gitignore and commit initial state",
+                    "Note: Not required for Phase 1 entry; SSOT does not mandate git"
+                ],
+                "verification": "git rev-parse --is-inside-work-tree"
+            },
+            "impact": "Low: Version control would improve auditability but is not required by SSOT for Phase 0/1",
+            "severity": "S3",
+            "ssot_links": [],
+            "title": "Not a git repository"
+        }
+    ],
+    "gates": [
+        {
+            "evidence": "SoT file sha256: fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7 (matches expected)",
+            "gate_id": "G-SSOT-CONFLICT",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "sot_index.json present and valid JSON; references 17 open questions, 6 phases, 11 policies, 9 gates, 4 contracts, 10 constraints, 74 deliverables",
+            "gate_id": "G-TRACEABILITY",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "Default config has no network defaults; no runtime implementation exists to exercise (Phase 0 bootstrap only)",
+            "gate_id": "G-SEC-NO-EGRESS",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "No secrets detected in YAML or JSON artifacts; no environment-specific values present",
+            "gate_id": "G-SECRETS",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "SCHEMA_REGISTRY.md exists and is scaffolded; no schemas implemented yet (Phase 0 bootstrap)",
+            "gate_id": "G-SCHEMA",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "sot_index.json has sorted top-level keys; arrays use stable jq default ordering (accepted risk F-001 from Phase 0 closeout)",
+            "gate_id": "G-DETERMINISM",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "artifacts/phase0/evidence_manifest.json present; 3 YAML proofs recorded with sha256 hashes matching bootstrap verification",
+            "gate_id": "G-EVIDENCE",
+            "verdict": "PASS"
+        },
+        {
+            "evidence": "CR_INDEX.md and ADR_INDEX.md exist and are scaffolded; no CR/ADR required for Phase 0 bootstrap work",
+            "gate_id": "G-CHANGE-CONTROL",
+            "verdict": "PASS"
+        }
+    ],
+    "overall_verdict": "READY_FOR_PHASE1",
+    "phase": "PHASE-1",
+    "phase0_exit_criteria": {
+        "criteria": [
+            {
+                "evidence": "SSOT_INDEX.md, CR_INDEX.md, ADR_INDEX.md, SCHEMA_REGISTRY.md, TEST_INDEX.md all present",
+                "met": true,
+                "requirement": "SSOT scaffolding complete"
+            },
+            {
+                "evidence": "sot_index.json valid JSON with all expected sections",
+                "met": true,
+                "requirement": "sot_index.json valid and canonical"
+            },
+            {
+                "evidence": "tool_allowlists.yaml (2788fbb1...), finding_taxonomy.yaml (68894381...), audit_requirements.yaml (7a330491...) all valid",
+                "met": true,
+                "requirement": "YAML governance definitions parseable"
+            },
+            {
+                "evidence": "artifacts/phase0/closeout_phase0.json contains determinism evidence and PASS verdict",
+                "met": true,
+                "requirement": "Determinism proof present"
+            },
+            {
+                "evidence": "Bootstrap verifier run_id: bootverify_20251218_221858 with verdict PASS_WITH_WARNINGS",
+                "met": true,
+                "requirement": "Bootstrap verification executed"
+            }
+        ],
+        "overall": "ALL_CRITERIA_MET"
+    },
+    "phase1_entry_prerequisites": [
+        {
+            "decision_required": "Choose primary implementation language(s) for KG indexer and CLI (ref: OQ-007)",
+            "prerequisite_id": "PREREQ-001",
+            "status": "OPEN"
+        },
+        {
+            "decision_required": "Select CI platform for automated SSOT checks (ref: OQ-003)",
+            "prerequisite_id": "PREREQ-002",
+            "status": "OPEN"
+        },
+        {
+            "decision_required": "Confirm MVP OS targets (Linux primary vs Linux+macOS; ref: OQ-006)",
+            "prerequisite_id": "PREREQ-003",
+            "status": "OPEN"
+        }
+    ],
+    "repo_ref": {
+        "branch": "not_a_git_repo",
+        "commit_hash": "N/A"
+    },
+    "run_header": {
+        "mode": "SAFE",
+        "policy_profile": "base",
+        "repo_ref": "not_a_git_repo",
+        "run_id": "phase1-entry-audit-20251218-222128",
+        "sot_hash_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "sot_path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "time_utc": "2025-12-18T22:21:28Z",
+        "trace_id": "phase1-entry-trace-001"
+    },
+    "summary": "Phase 0 bootstrap complete with 1 S3 finding (not a git repository). All 8 required gates PASS. All Phase 0 exit criteria met. Ready for Phase 1 entry pending 3 open prerequisites (language choice, CI platform, OS targets)."
+}

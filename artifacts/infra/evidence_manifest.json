@@ -1,0 +1,79 @@
+{
+  "artifact_id": "infra_audit_20251219_002530",
+  "files": [
+    {
+      "path": ".antigravity/definitions/secret_patterns.txt",
+      "sha256": "ba63a3ccc67841e57a436fb6eac3059a9d5e4bec69a48a6369e01cd68b6d7a3d"
+    },
+    {
+      "path": ".antigravity/definitions/secret_scan_ignore.txt",
+      "sha256": "7c12d0a2bf5052b9748df0919fd3442d38826c819badc830038302433ae2cb2a"
+    },
+    {
+      "path": "artifacts/infra/commands_to_run.md",
+      "sha256": "f808c0f254b9a8b7d51c9b490360d598ca894992246b7416ca48a4d9948e7a31"
+    },
+    {
+      "path": "artifacts/infra/run.json",
+      "sha256": "d471ebbcd0867360ed8087120c16a7c32c42b855361875a3a4eebb271b1e5dd6"
+    },
+    {
+      "path": "artifacts/infra/run.md",
+      "sha256": "a9247f146da0a758b185a8543a669dc79ead7d33429691e52632a43d967f0a79"
+    },
+    {
+      "path": "docs/OPERATING_RULES.md",
+      "sha256": "68d6e07cd41bd37e70420c13f8d246f591ba6f9e3b89c618803d1f0ec5207c42"
+    },
+    {
+      "path": "docs/PHASES.md",
+      "sha256": "5c5664d2c0e1afd6184571f011b2019a158792c7652d9f666e52017b6ff0740a"
+    },
+    {
+      "path": "docs/QUALITY_GATES.md",
+      "sha256": "2c4e3125be78698a1bcac66907ba48e086ebcce077a76b584bef7edde3ee7572"
+    },
+    {
+      "path": "docs/SECURITY_POLICY.md",
+      "sha256": "01499081c5a0bf82518ed972c1a8fefab2ed7a3f2427a4ae2d73ac75a1e77322"
+    },
+    {
+      "path": "docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "phase_profiles/PHASE1.yaml",
+      "sha256": "cb61ad00263704f645b6c42e042bbc1e9c6ceeb05e75569499c524e8575b9893"
+    },
+    {
+      "path": "phase_profiles/base.yaml",
+      "sha256": "029775a0cc5e87d9d05f2d690974ac6013dd15dfcfdb2f200c7c42cbe4e2a5af"
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "381cdcd06206d9cdfb5f90fef20e0456dd0e1b04ff8fc167d4fe49524786d11f"
+    },
+    {
+      "path": "scripts/check_no_secrets.sh",
+      "sha256": "7574f7fc263388c9a060e2aacaca959407ea9e1da0aa3183a5c9612dfddb064f"
+    },
+    {
+      "path": "scripts/lib.sh",
+      "sha256": "02ed715b10cb22c9072cb859314101f3a84f307a7bbcbc7993c87528867d1898"
+    },
+    {
+      "path": "scripts/phase_gate_audit.sh",
+      "sha256": "5acdbff9f2df9b93be94cec43b74e29000ae73db0e141561d92f64dd74eedb0f"
+    },
+    {
+      "path": "scripts/preflight.sh",
+      "sha256": "6af11501e38845e63a29be4a4a54f078e54ed268375a0d61cf9c952e92406023"
+    },
+    {
+      "path": "scripts/verify_bootstrap.sh",
+      "sha256": "6d51984db13cb3b51db706348550a4bcd4ad0bfb2b31804b053877f6f2df7cba"
+    }
+  ],
+  "run_id": "infra_audit_20251219_002530",
+  "timestamp_utc": "2025-12-19T00:25:30Z"
+}

@@ -1,0 +1,607 @@
+{
+  "schema_version": "0.1.0",
+  "indexed_at_utc": "2025-12-19T01:44:41.424408736Z",
+  "repo_root": "/home/oem/Documents/Projects/Docs/Oculus/pkg/kg",
+  "nodes": [
+    {
+      "id": "file:builders.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "builders.go",
+        "sha256": "4c563e9351aa21a3bacb326405b8fdde57e558deeba17999054ffd0eb6ed72bf",
+        "size_bytes": 2106
+      }
+    },
+    {
+      "id": "file:extractor.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "extractor.go",
+        "sha256": "08ec8d0276557e9a539c4b5c3b44edb5ac6620f1e8a26aadae435b5fe34cf8c4",
+        "size_bytes": 4782
+      }
+    },
+    {
+      "id": "file:extractor_test.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "extractor_test.go",
+        "sha256": "c023b4a38f086ac0e4cd710beb49f6bb918ca0e7083c6476f539a3f7494d632b",
+        "size_bytes": 6107
+      }
+    },
+    {
+      "id": "file:io.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "io.go",
+        "sha256": "0c4ea08c922a2e4adde2575f98eff1190318e982b74143ddb571ea234b7bdb3a",
+        "size_bytes": 752
+      }
+    },
+    {
+      "id": "file:storage.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "storage.go",
+        "sha256": "2fe059ce43e30f0d4956adeb117e5dab9247b2cd583c35ed8288fc61769cb553",
+        "size_bytes": 5029
+      }
+    },
+    {
+      "id": "file:storage_test.go",
+      "type": "FILE",
+      "properties": {
+        "language": "go",
+        "path": "storage_test.go",
+        "sha256": "b5751a11e5ee6fa117c7f4c8851052d15e0bff7a0e5adb5322240b9fff8f4565",
+        "size_bytes": 6430
+      }
+    },
+    {
+      "id": "function:builders.go::NewCallsEdge",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewCallsEdge",
+        "line_end": 85,
+        "line_start": 73,
+        "name": "NewCallsEdge"
+      }
+    },
+    {
+      "id": "function:builders.go::NewClassNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewClassNode",
+        "line_end": 46,
+        "line_start": 35,
+        "name": "NewClassNode"
+      }
+    },
+    {
+      "id": "function:builders.go::NewFileNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewFileNode",
+        "line_end": 32,
+        "line_start": 21,
+        "name": "NewFileNode"
+      }
+    },
+    {
+      "id": "function:builders.go::NewFunctionNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewFunctionNode",
+        "line_end": 61,
+        "line_start": 49,
+        "name": "NewFunctionNode"
+      }
+    },
+    {
+      "id": "function:builders.go::NewImportsEdge",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewImportsEdge",
+        "line_end": 70,
+        "line_start": 64,
+        "name": "NewImportsEdge"
+      }
+    },
+    {
+      "id": "function:builders.go::NewInheritsEdge",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewInheritsEdge",
+        "line_end": 94,
+        "line_start": 88,
+        "name": "NewInheritsEdge"
+      }
+    },
+    {
+      "id": "function:builders.go::NewModuleNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:builders.go",
+        "fqn": "NewModuleNode",
+        "line_end": 18,
+        "line_start": 8,
+        "name": "NewModuleNode"
+      }
+    },
+    {
+      "id": "function:extractor.go::Extractor.ExtractFromDirectory",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor.go",
+        "fqn": "Extractor.ExtractFromDirectory",
+        "line_end": 171,
+        "line_start": 113,
+        "name": "ExtractFromDirectory"
+      }
+    },
+    {
+      "id": "function:extractor.go::Extractor.ExtractFromFile",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor.go",
+        "fqn": "Extractor.ExtractFromFile",
+        "line_end": 110,
+        "line_start": 28,
+        "name": "ExtractFromFile"
+      }
+    },
+    {
+      "id": "function:extractor.go::NewExtractor",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor.go",
+        "fqn": "NewExtractor",
+        "line_end": 25,
+        "line_start": 21,
+        "name": "NewExtractor"
+      }
+    },
+    {
+      "id": "function:extractor.go::computeFileHash",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor.go",
+        "fqn": "computeFileHash",
+        "line_end": 189,
+        "line_start": 175,
+        "name": "computeFileHash"
+      }
+    },
+    {
+      "id": "function:extractor.go::extractTypeName",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor.go",
+        "fqn": "extractTypeName",
+        "line_end": 202,
+        "line_start": 191,
+        "name": "extractTypeName"
+      }
+    },
+    {
+      "id": "function:extractor_test.go::TestComputeFileHash",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor_test.go",
+        "fqn": "TestComputeFileHash",
+        "line_end": 262,
+        "line_start": 230,
+        "name": "TestComputeFileHash"
+      }
+    },
+    {
+      "id": "function:extractor_test.go::TestExtractFromDirectory",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor_test.go",
+        "fqn": "TestExtractFromDirectory",
+        "line_end": 228,
+        "line_start": 162,
+        "name": "TestExtractFromDirectory"
+      }
+    },
+    {
+      "id": "function:extractor_test.go::TestExtractFromFile",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:extractor_test.go",
+        "fqn": "TestExtractFromFile",
+        "line_end": 160,
+        "line_start": 36,
+        "name": "TestExtractFromFile"
+      }
+    },
+    {
+      "id": "function:io.go::KnowledgeGraph.SaveToFile",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:io.go",
+        "fqn": "KnowledgeGraph.SaveToFile",
+        "line_end": 20,
+        "line_start": 9,
+        "name": "SaveToFile"
+      }
+    },
+    {
+      "id": "function:io.go::LoadFromFile",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:io.go",
+        "fqn": "LoadFromFile",
+        "line_end": 35,
+        "line_start": 23,
+        "name": "LoadFromFile"
+      }
+    },
+    {
+      "id": "function:storage.go::FromJSON",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "FromJSON",
+        "line_end": 198,
+        "line_start": 187,
+        "name": "FromJSON"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.AddEdge",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.AddEdge",
+        "line_end": 99,
+        "line_start": 77,
+        "name": "AddEdge"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.AddNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.AddNode",
+        "line_end": 74,
+        "line_start": 65,
+        "name": "AddNode"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.MarshalJSON",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.MarshalJSON",
+        "line_end": 132,
+        "line_start": 121,
+        "name": "MarshalJSON"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.Sort",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.Sort",
+        "line_end": 118,
+        "line_start": 102,
+        "name": "Sort"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.ToJSON",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.ToJSON",
+        "line_end": 184,
+        "line_start": 170,
+        "name": "ToJSON"
+      }
+    },
+    {
+      "id": "function:storage.go::KnowledgeGraph.Validate",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "KnowledgeGraph.Validate",
+        "line_end": 167,
+        "line_start": 135,
+        "name": "Validate"
+      }
+    },
+    {
+      "id": "function:storage.go::NewKnowledgeGraph",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage.go",
+        "fqn": "NewKnowledgeGraph",
+        "line_end": 62,
+        "line_start": 54,
+        "name": "NewKnowledgeGraph"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestAddEdge",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestAddEdge",
+        "line_end": 80,
+        "line_start": 57,
+        "name": "TestAddEdge"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestAddEdgeReferentialIntegrity",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestAddEdgeReferentialIntegrity",
+        "line_end": 95,
+        "line_start": 82,
+        "name": "TestAddEdgeReferentialIntegrity"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestAddNode",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestAddNode",
+        "line_end": 55,
+        "line_start": 28,
+        "name": "TestAddNode"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestFromJSON",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestFromJSON",
+        "line_end": 198,
+        "line_start": 171,
+        "name": "TestFromJSON"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestJSONFormat",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestJSONFormat",
+        "line_end": 231,
+        "line_start": 200,
+        "name": "TestJSONFormat"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestNewKnowledgeGraph",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestNewKnowledgeGraph",
+        "line_end": 26,
+        "line_start": 8,
+        "name": "TestNewKnowledgeGraph"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestSort",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestSort",
+        "line_end": 129,
+        "line_start": 97,
+        "name": "TestSort"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestToJSONDeterministic",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestToJSONDeterministic",
+        "line_end": 169,
+        "line_start": 144,
+        "name": "TestToJSONDeterministic"
+      }
+    },
+    {
+      "id": "function:storage_test.go::TestValidate",
+      "type": "FUNCTION",
+      "properties": {
+        "file_id": "file:storage_test.go",
+        "fqn": "TestValidate",
+        "line_end": 142,
+        "line_start": 131,
+        "name": "TestValidate"
+      }
+    },
+    {
+      "id": "module:builders.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "builders.go"
+      }
+    },
+    {
+      "id": "module:extractor.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "extractor.go"
+      }
+    },
+    {
+      "id": "module:extractor_test.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "extractor_test.go"
+      }
+    },
+    {
+      "id": "module:io.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "io.go"
+      }
+    },
+    {
+      "id": "module:storage.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "storage.go"
+      }
+    },
+    {
+      "id": "module:storage_test.go",
+      "type": "MODULE",
+      "properties": {
+        "language": "go",
+        "name": "kg",
+        "path": "storage_test.go"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "file:builders.go",
+      "to": "module:fmt",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:crypto/sha256",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:fmt",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:go/ast",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:go/parser",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:go/token",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:io",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:os",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:path/filepath",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor.go",
+      "to": "module:strings",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor_test.go",
+      "to": "module:os",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor_test.go",
+      "to": "module:path/filepath",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor_test.go",
+      "to": "module:strings",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:extractor_test.go",
+      "to": "module:testing",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:io.go",
+      "to": "module:fmt",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:io.go",
+      "to": "module:os",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage.go",
+      "to": "module:encoding/json",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage.go",
+      "to": "module:fmt",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage.go",
+      "to": "module:sort",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage.go",
+      "to": "module:time",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage_test.go",
+      "to": "module:encoding/json",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "file:storage_test.go",
+      "to": "module:testing",
+      "type": "IMPORTS"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+version: 1
+phase_id: PHASE5
+description: "Security/Privacy/Compliance hardening: no-egress posture + allowlists + audit readiness."
+
+modes:
+  entry:
+    required_files:
+      - docs/SECURITY_POLICY.md
+      - .antigravity/definitions/tool_allowlists.yaml
+      - .antigravity/rules.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-YAML-PARSE
+        type: yaml_parse
+        files:
+          - .antigravity/definitions/tool_allowlists.yaml
+        severity_on_fail: S1
+
+  closeout:
+    required_files:
+      - docs/SECURITY_POLICY.md
+      - .antigravity/definitions/tool_allowlists.yaml
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-SECURITY-POLICY-NO-EGRESS-MARKER
+        type: cmd
+        cmd: bash -lc "grep -qiE 'no[- ]silent[- ]egress|no[- ]egress' docs/SECURITY_POLICY.md"
+        expected_rc: 0
+        severity_on_fail: S2
+
+      - id: G-TOOL-ALLOWLIST-DENY-BY-DEFAULT
+        type: cmd
+        cmd: bash -lc "grep -qiE 'deny|default' .antigravity/definitions/tool_allowlists.yaml"
+        expected_rc: 0
+        severity_on_fail: S2

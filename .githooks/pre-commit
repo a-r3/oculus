@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -z "${SOT_PATH:-}" ]]; then
+  echo "WARN: SOT_PATH is not set; skipping governance pre-commit checks."
+  echo "      export SOT_PATH=\"./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md\""
+  exit 0
+fi
+
+echo "== pre-commit: governance checks =="
+./scripts/preflight.sh "$SOT_PATH"

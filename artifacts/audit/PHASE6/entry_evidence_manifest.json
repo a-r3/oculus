@@ -1,0 +1,32 @@
+{
+    "artifact_id": "phase6_entry_evidence",
+    "checksums": {
+        "entry_audit_json": "sha256sum artifacts/audit/PHASE6/entry_audit.json",
+        "entry_audit_md": "sha256sum artifacts/audit/PHASE6/entry_audit.md",
+        "preflight_output": "captured_inline",
+        "sot_hash": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    "commands_executed": [
+        "sha256sum ./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "./scripts/preflight.sh ./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "./scripts/phase_entry.sh ./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md PHASE6",
+        "./scripts/phase_gate_audit.sh ./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md PHASE6 entry"
+    ],
+    "evidence_files": [
+        "artifacts/audit/PHASE6/entry_audit.json",
+        "artifacts/audit/PHASE6/entry_audit.md",
+        "artifacts/audit/PHASE6/entry_commands_ran.md",
+        "artifacts/audit/PHASE6/entry_evidence_manifest.json",
+        "artifacts/phase5/closeout_phase5.json",
+        "artifacts/audit/PHASE5/closeout_audit.json"
+    ],
+    "manifest_version": "0.1",
+    "outputs": {
+        "phase5_closeout_verified": "COMPLIANT",
+        "phase_entry_script": "exit_code_2_empty_dirs",
+        "phase_gate_audit": "PASS",
+        "preflight": "PASS"
+    },
+    "run_id": "entry_phase6_20251229_145515",
+    "timestamp_utc": "2025-12-29T14:55:15Z"
+}

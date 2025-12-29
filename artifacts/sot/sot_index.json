@@ -1,0 +1,372 @@
+{
+  "constraints": [
+    "SoT supremacy: SoT overrides everything; conflicts are defects",
+    "No implementation of product logic, runtime features, or business capabilities during bootstrap",
+    "Determinism: stable ordering, stable filenames, stable section layout; JSON keys sorted",
+    "Evidence-based work: cite exact paths + line ranges for claims",
+    "Safety: no destructive actions; no network egress; no secrets in outputs",
+    "Change Control ready: CR/ADR hooks and indexes must be established",
+    "No-silent-egress default: all network interactions disabled by default",
+    "Offline-first: must work without network access",
+    "Local-first: enterprise-friendly, privacy and auditability",
+    "Correctness over speed: anti-speed CLI/TUI agent"
+  ],
+  "contracts": [
+    {
+      "contract_id": "CLI-001",
+      "description": "Stable exit codes: 0 success, non-zero for validation errors, policy blocks, runtime failures",
+      "type": "cli"
+    },
+    {
+      "contract_id": "OUTPUT-001",
+      "description": "Machine-readable reports (blast radius, gate, verify) support JSON with schema versioning",
+      "type": "output_format"
+    },
+    {
+      "contract_id": "SCHEMA-001",
+      "description": "KG schema versioning with migration tooling",
+      "type": "schema"
+    },
+    {
+      "contract_id": "TUI-001",
+      "description": "Keyboard-first navigation with documented keybindings",
+      "type": "tui"
+    }
+  ],
+  "deliverables": [
+    "/ssot/SSOT_INDEX.md",
+    "/ssot/README.md",
+    "/ssot/templates/CR-template.md",
+    "/ssot/templates/ADR-template.md",
+    "/ssot/templates/CTX-template.md",
+    "/ssot/templates/INV-template.md",
+    "/ssot/templates/SPEC-template.md",
+    "/ssot/templates/RELEASE-CHECKLIST.md",
+    "/ssot/templates/INCIDENT-REPORT.md",
+    "/ssot/adrs/ADR_INDEX.md",
+    "/ssot/changes/CR_INDEX.md",
+    "/ssot/evidence/",
+    "/ssot/diagrams/",
+    "/ssot/context/",
+    "/ssot/architecture/",
+    "/ssot/change_control/CHANGE-CLASSIFICATION.md",
+    "/ssot/security/THREAT-MODEL.md",
+    "/ssot/security/EGRESS-POLICY.md",
+    "/ssot/security/SECRET-SCANNING.md",
+    "/ssot/schemas/SCHEMA_REGISTRY.md",
+    "/ssot/tests/TEST_INDEX.md",
+    "/ssot/ops/OPERATING-MODEL.md",
+    "/ssot/ops/TRIAGE.md",
+    "/ssot/ops/DIAGNOSTICS-BUNDLE.md",
+    "docs/ROADMAP.md",
+    "docs/PHASES.md",
+    "docs/TASKS.md",
+    "docs/QUALITY_GATES.md",
+    "docs/SECURITY_POLICY.md",
+    "docs/OPERATING_RULES.md",
+    "artifacts/sot/sot_index.json",
+    "artifacts/sot/sot_index.md",
+    ".antigravity/rules.md",
+    ".antigravity/definitions/tool_allowlists.yaml",
+    ".antigravity/definitions/finding_taxonomy.yaml",
+    ".antigravity/definitions/audit_requirements.yaml",
+    ".antigravity/profiles/base.yaml",
+    ".antigravity/profiles/README.md"
+  ],
+  "gates": [
+    {
+      "blocking": true,
+      "description": "SoT contradictions detected",
+      "evidence_expected": "Conflict report with artifact paths and precedence violations",
+      "gate_id": "G-SSOT-CONFLICT"
+    },
+    {
+      "blocking": true,
+      "description": "Traceability: REQ/ADR/CR linkage missing",
+      "evidence_expected": "PR-to-SSOT linkage validation report",
+      "gate_id": "G-TRACEABILITY"
+    },
+    {
+      "blocking": true,
+      "description": "No-egress default proven",
+      "evidence_expected": "Network capture showing zero outbound requests in default mode",
+      "gate_id": "G-SEC-NO-EGRESS"
+    },
+    {
+      "blocking": true,
+      "description": "No secret leakage detected",
+      "evidence_expected": "Secret scan report showing no matches",
+      "gate_id": "G-SECRETS"
+    },
+    {
+      "blocking": true,
+      "description": "Schema/versioning discipline maintained",
+      "evidence_expected": "Schema version validation report, migration tests passing",
+      "gate_id": "G-SCHEMA"
+    },
+    {
+      "blocking": true,
+      "description": "Determinism maintained for stable outputs/contracts",
+      "evidence_expected": "Snapshot test results showing no drift",
+      "gate_id": "G-DETERMINISM"
+    },
+    {
+      "blocking": true,
+      "description": "Evidence manifest/checksums present for verification claims",
+      "evidence_expected": "Evidence bundle validation report",
+      "gate_id": "G-EVIDENCE"
+    },
+    {
+      "blocking": true,
+      "description": "CR/ADR required where applicable",
+      "evidence_expected": "Change classification report showing CR/ADR coverage",
+      "gate_id": "G-CHANGE-CONTROL"
+    },
+    {
+      "blocking": false,
+      "description": "CI checks passing",
+      "evidence_expected": "CI pipeline results",
+      "gate_id": "G-CI-READY"
+    }
+  ],
+  "open_questions": [
+    {
+      "oq_id": "OQ-001",
+      "question": "SSOT Hosting & Access Model: Will SSOT live only in-repo, or also be mirrored to an internal portal/wiki for read-only browsing?"
+    },
+    {
+      "oq_id": "OQ-002",
+      "question": "Evidence Storage Location for Enterprises: Should evidence be committed to git, stored as CI artifacts, or both (hybrid) for large binaries?"
+    },
+    {
+      "oq_id": "OQ-003",
+      "question": "Required Tooling for CI SSOT Checks: What is the minimal CI environment assumed (GitHub Actions, GitLab CI, self-hosted)?"
+    },
+    {
+      "oq_id": "OQ-004",
+      "question": "Compliance Targets: Are there explicit regulatory frameworks (e.g., SOC2, ISO 27001) that must shape SSOT retention and approvals?"
+    },
+    {
+      "oq_id": "OQ-005",
+      "question": "Authoritative Diagram Definition: Which diagrams are legally/operationally binding, and which are informational?"
+    },
+    {
+      "oq_id": "OQ-006",
+      "question": "MVP OS targets: Linux vs macOS primary; Windows timing (v1?)?"
+    },
+    {
+      "oq_id": "OQ-007",
+      "question": "MVP language ecosystem(s): Which language(s) will be first-class for parsing and PBT?"
+    },
+    {
+      "oq_id": "OQ-008",
+      "question": "Connector inclusion in MVP: Do we ship without connectors in MVP to reduce risk, or include one issue+PR connector?"
+    },
+    {
+      "oq_id": "OQ-009",
+      "question": "Distribution model: Open-source vs commercial; how this affects packaging and signing?"
+    },
+    {
+      "oq_id": "OQ-010",
+      "question": "Single-repo vs multi-repo SSOT: Do we keep SSOT within product repo only, or separate governance repo?"
+    },
+    {
+      "oq_id": "OQ-011",
+      "question": "Evidence retention default: How long evidence bundles are retained locally vs CI artifacts?"
+    },
+    {
+      "oq_id": "OQ-012",
+      "question": "CODEOWNERS policy: Which teams must approve changes to each SSOT subtree?"
+    },
+    {
+      "oq_id": "OQ-013",
+      "question": "Contribution model: Open-source contributors vs internal only; impact on review requirements and signing?"
+    },
+    {
+      "oq_id": "OQ-014",
+      "question": "Release cadence expectation: Is release cadence monthly, quarterly, or event-driven?"
+    },
+    {
+      "oq_id": "OQ-015",
+      "question": "Where diagnostics bundles are stored/shared: Local file only, or optional secure upload endpoint for enterprise support?"
+    },
+    {
+      "oq_id": "OQ-016",
+      "question": "Reference machine class: What is the baseline hardware/OS to bind performance requirements?"
+    },
+    {
+      "oq_id": "OQ-017",
+      "question": "Diagram authority scope: Are diagrams enforcement-only for module dependencies, or also data flows and service calls?"
+    }
+  ],
+  "parsed_at_utc": "2025-12-19T01:28:07Z",
+  "phases": [
+    {
+      "allowed_actions": "SSOT scaffolding, CI skeleton, traceability baseline",
+      "entry_gates": [],
+      "exit_gates": [
+        "G-SSOT-CONFLICT",
+        "G-DETERMINISM"
+      ],
+      "id": "PHASE-0",
+      "name": "SSOT + scaffolding",
+      "status_rules": "Exit when SSOT checks in CI and default no-egress test harness stub exists"
+    },
+    {
+      "allowed_actions": "Indexer, KG snapshot, query deps/rdeps",
+      "entry_gates": [
+        "G-SSOT-CONFLICT",
+        "G-DETERMINISM"
+      ],
+      "exit_gates": [
+        "G-DETERMINISM",
+        "G-SCHEMA"
+      ],
+      "id": "PHASE-1",
+      "name": "KG + core CLI",
+      "status_rules": "Exit when KG determinism tests passing and schema versioning in place"
+    },
+    {
+      "allowed_actions": "Blast radius computation, JSON schema, snapshot tests",
+      "entry_gates": [
+        "G-DETERMINISM",
+        "G-SCHEMA"
+      ],
+      "exit_gates": [
+        "G-DETERMINISM",
+        "G-SCHEMA"
+      ],
+      "id": "PHASE-2",
+      "name": "Blast radius + TUI",
+      "status_rules": "Exit when blast radius reproducibility proven and report schema versioning stable"
+    },
+    {
+      "allowed_actions": "PBT generation/execution, evidence writer",
+      "entry_gates": [
+        "G-DETERMINISM",
+        "G-SCHEMA"
+      ],
+      "exit_gates": [
+        "G-EVIDENCE",
+        "G-DETERMINISM"
+      ],
+      "id": "PHASE-3",
+      "name": "Verification (PBT) + evidence",
+      "status_rules": "Exit when reproducible PBT failure replay and evidence metadata completeness demonstrated"
+    },
+    {
+      "allowed_actions": "Gatekeeper reports, CI integration",
+      "entry_gates": [
+        "G-EVIDENCE",
+        "G-DETERMINISM"
+      ],
+      "exit_gates": [
+        "G-EVIDENCE",
+        "G-SEC-NO-EGRESS",
+        "G-CI-READY"
+      ],
+      "id": "PHASE-4",
+      "name": "Gatekeeper + CI integration",
+      "status_rules": "Exit when gatekeeper blocks missing evidence and no-egress default proven"
+    },
+    {
+      "allowed_actions": "Archaeology report, CTX export, chronoscope",
+      "entry_gates": [
+        "G-EVIDENCE",
+        "G-SEC-NO-EGRESS"
+      ],
+      "exit_gates": [
+        "G-DETERMINISM",
+        "G-EVIDENCE"
+      ],
+      "id": "PHASE-5",
+      "name": "Optional integrations + archaeology hardening",
+      "status_rules": "Exit when archaeology determinism and Do Not Guess compliance demonstrated"
+    },
+    {
+      "allowed_actions": "Packaging pipeline, SBOM, vuln scan, migration docs",
+      "entry_gates": [
+        "G-DETERMINISM",
+        "G-EVIDENCE",
+        "G-SEC-NO-EGRESS"
+      ],
+      "exit_gates": [
+        "G-SECRETS",
+        "G-SCHEMA",
+        "G-EVIDENCE",
+        "G-SEC-NO-EGRESS",
+        "G-CI-READY"
+      ],
+      "id": "PHASE-6",
+      "name": "Hardening + packaging + release",
+      "status_rules": "Exit when release gate checklist passes"
+    }
+  ],
+  "policies": [
+    {
+      "enforcement": "CI gate + manual review",
+      "policy_id": "POL-001",
+      "rule": "SoT precedence: ADR > REQ > PRD > SOW > Code"
+    },
+    {
+      "enforcement": "CI gate",
+      "policy_id": "POL-002",
+      "rule": "ADR required for architectural decisions with cross-module impact"
+    },
+    {
+      "enforcement": "CI gate",
+      "policy_id": "POL-003",
+      "rule": "CR required for changes to public APIs/CLIs, data schemas, persistence formats, graph schema, verification policies, security posture"
+    },
+    {
+      "enforcement": "CI gate",
+      "policy_id": "POL-004",
+      "rule": "PR must reference at least one SSOT artifact (REQ/ADR/CR) unless TRIVIAL"
+    },
+    {
+      "enforcement": "Storage requirement",
+      "policy_id": "POL-005",
+      "rule": "Verification evidence stored at /ssot/evidence/<yyyy-mm-dd>/<artifact_id>/<run_id>/ with MANIFEST.json and checksums"
+    },
+    {
+      "enforcement": "Immutability requirement",
+      "policy_id": "POL-006",
+      "rule": "100% of approved SSOT artifacts immutable except via CR-### (tracked changes with reviewer identity and timestamp)"
+    },
+    {
+      "enforcement": "Automated check",
+      "policy_id": "POL-007",
+      "rule": "≥ 95% of merged PRs per release must link to at least one SSOT artifact"
+    },
+    {
+      "enforcement": "Automated test",
+      "policy_id": "POL-008",
+      "rule": "No-silent-egress: default config yields zero outbound calls"
+    },
+    {
+      "enforcement": "Automated test + CI gate",
+      "policy_id": "POL-009",
+      "rule": "Determinism: stable ordering, stable IDs, stable section layout, JSON keys sorted"
+    },
+    {
+      "enforcement": "CI gate",
+      "policy_id": "POL-010",
+      "rule": "Schema changes require version bump, SCHEMA_REGISTRY update, snapshots/fixtures updates, CR-###"
+    },
+    {
+      "enforcement": "Process requirement",
+      "policy_id": "POL-011",
+      "rule": "HITL (Human-in-the-Loop) approval required for: delete/move files, apply patches, dependency major bumps, enable network egress, publish/release, modify security posture, change public contracts"
+    }
+  ],
+  "source": {
+    "parsed_at_utc": "2025-12-19T01:28:07Z",
+    "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+    "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+  },
+  "traceability": {
+    "adr_required": true,
+    "cr_required": true,
+    "req_to_tests_expected": true
+  }
+}

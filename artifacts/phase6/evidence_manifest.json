@@ -1,0 +1,46 @@
+{
+    "artifact_id": "phase6_evidence",
+    "checksums": {
+        "package_manifest": "sha256sum dist/package_manifest.json",
+        "progress_json": "sha256sum artifacts/phase6/progress_phase6.json",
+        "tarball": "502b985e8112ca83e3c3f96c582c43d72b49c47b260da66fc0923fb1720fc407"
+    },
+    "commands_executed": [
+        "./scripts/check_no_secrets.sh",
+        "./scripts/check_determinism_fs.sh",
+        "./scripts/package.sh",
+        "ls -lh dist/ build/"
+    ],
+    "deliverables": [
+        "scripts/package.sh",
+        "scripts/generate_sbom.sh",
+        "scripts/vuln_scan.sh",
+        "docs/INSTALLATION.md",
+        "docs/RELEASE_CHECKLIST.md",
+        "ssot/ops/MIGRATION_GUIDE.md",
+        "ssot/ops/README.md",
+        "ssot/runbooks/RB-001-release-process.md",
+        "ssot/runbooks/README.md",
+        "dist/package_manifest.json",
+        "artifacts/phase6/progress_phase6.json",
+        "artifacts/phase6/progress_phase6.md",
+        "artifacts/phase6/evidence_manifest.json"
+    ],
+    "manifest_version": "0.1",
+    "outputs": {
+        "binary_built": "build/oculus_dev-c024e56_linux_amd64 (5.8M)",
+        "determinism_fs": "PASS",
+        "secrets_scan": "PASS (0 patterns)",
+        "tarball_created": "dist/oculus_dev-c024e56_linux_amd64.tar.gz (2.3M)"
+    },
+    "run_id": "phase6_impl_20251229_150500",
+    "tasks_completed": [
+        "TASK-060",
+        "TASK-061",
+        "TASK-062",
+        "TASK-063",
+        "TASK-064",
+        "TASK-065"
+    ],
+    "timestamp_utc": "2025-12-29T15:05:00Z"
+}

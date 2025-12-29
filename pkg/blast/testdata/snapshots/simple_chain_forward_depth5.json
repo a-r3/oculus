@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "target_node_id": "A",
+  "direction": "forward",
+  "max_depth": 5,
+  "impacted_nodes": [
+    {
+      "id": "B",
+      "distance": 1,
+      "path": [
+        "A→B"
+      ]
+    },
+    {
+      "id": "C",
+      "distance": 2,
+      "path": [
+        "A→B",
+        "B→C"
+      ]
+    }
+  ],
+  "total_impacted": 2,
+  "truncated": false
+}

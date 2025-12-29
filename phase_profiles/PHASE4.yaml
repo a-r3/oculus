@@ -1,0 +1,49 @@
+version: 1
+phase_id: PHASE4
+description: "CI readiness + packaging/release governance. Allows stubs, but requires evidence and commands."
+
+modes:
+  entry:
+    required_files:
+      - docs/QUALITY_GATES.md
+      - docs/SECURITY_POLICY.md
+      - docs/OPERATING_RULES.md
+      - .antigravity/rules.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-PREV-BOOTSTRAP-PASS
+        type: cmd
+        cmd: ./scripts/verify_bootstrap.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "BOOTSTRAP_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+
+      - id: G-CI-DIR-OPTIONAL
+        type: optional_files_exist
+        files:
+          - .github/workflows
+          - .gitlab-ci.yml
+        severity_on_fail: S3
+
+  closeout:
+    required_files:
+      - docs/QUALITY_GATES.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-CI-WORKFLOWS-EXIST-ONE-OF
+        type: cmd
+        cmd: bash -lc 'test -d .github/workflows || test -f .gitlab-ci.yml'
+        expected_rc: 0
+        severity_on_fail: S1
+
+      - id: G-EVIDENCE-DIR-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -d ssot/evidence'
+        expected_rc: 0
+        severity_on_fail: S2

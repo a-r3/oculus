@@ -1,0 +1,48 @@
+{
+  "deliverables": {
+    "created_or_updated": [
+      "artifacts/audit/PHASE1/closeout_audit.md",
+      "artifacts/audit/PHASE1/closeout_audit.json",
+      "artifacts/audit/PHASE1/closeout_evidence_manifest.json",
+      "docs/PHASE1_closeout_CHECKLIST.md"
+    ]
+  },
+  "findings": [
+    {
+      "evidence": [
+        "phase_profiles/base.yaml"
+      ],
+      "fix_steps": [
+        "Create phase_profiles/PHASE1.yaml for this phase.",
+        "Encode required deliverables + checks there.",
+        "Re-run scripts/phase_gate_audit.sh."
+      ],
+      "id": "F-UNIVERSAL-001",
+      "impact": "Audit is informational until phase-specific gate rules are encoded.",
+      "severity": "S2",
+      "title": "Phase profile gates not fully enforced yet",
+      "verification": [
+        "scripts/phase_gate_audit.sh <sot> PHASE1 closeout phase_profiles/PHASE1.yaml"
+      ]
+    }
+  ],
+  "run_header": {
+    "audit_mode": "closeout",
+    "mode": "SAFE",
+    "phase": "PHASE1",
+    "profile_path": "phase_profiles/base.yaml",
+    "run_id": "phasegate_PHASE1_closeout_20251218_224118",
+    "sot_hash_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+    "sot_path": "docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+    "time_utc": "2025-12-18T22:41:18Z",
+    "trace_id": "b2a2558d6b47a95c"
+  },
+  "summary": {
+    "inventory_files_count": 47,
+    "notes": [
+      "Universal phase gate audit skeleton generated.",
+      "Populate phase_profiles/<PHASE>.yaml to enforce strict gate checks and required deliverables."
+    ]
+  },
+  "verdict": "READY_WITH_TODOS"
+}

@@ -1,0 +1,48 @@
+{
+  "artifact_id": "scripts_audit_20251219_004907",
+  "description": "Scripts compliance audit evidence",
+  "files": [
+    {
+      "path": "artifacts/scripts_audit/scripts_audit.json",
+      "sha256": "fddf97feb6eedbef19a9987d3b65eea989ae5c5c71eb91adf5cfd1f841eec0c3"
+    },
+    {
+      "path": "artifacts/scripts_audit/scripts_audit.md",
+      "sha256": "38930eb10227048146dda0d23af7d4d7a6b1585bbf8f565987a27acc6b1a422e"
+    },
+    {
+      "path": "docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "scripts/check_no_secrets.sh",
+      "sha256": "4204d33a6dc6f015c684eed40c6fafabf3e1904fb1c08ded1db6d2bc467d03a4"
+    },
+    {
+      "path": "scripts/lib/common.sh",
+      "sha256": "6651a76b9e7940062aad9f7e1d7233c67b138c5bc5921156c6299664f2eefcc5"
+    },
+    {
+      "path": "scripts/new_task.sh",
+      "sha256": "a5821158443e414399ba4cea26b284fc16c0997464427aeb207866da11622fe8"
+    },
+    {
+      "path": "scripts/new_testcase.sh",
+      "sha256": "dac0403761d448926547124453595a618f1fb8060c6990acf16995f609bcbde4"
+    },
+    {
+      "path": "scripts/oc",
+      "sha256": "9d2d37dd8cbf6e86e33ff8b3ab0c9a4e14d834be98e8bb5e32319aaf09c50c2f"
+    },
+    {
+      "path": "scripts/phase_gate_audit.sh",
+      "sha256": "b1fcfa9dc5a4842b852693afd9f4c322534f55d5817df642bb2081261b705f98"
+    },
+    {
+      "path": "scripts/preflight.sh",
+      "sha256": "3598d544541b622647bf84d679b7c6ffd8effb34d83f61eded91436436c7fb32"
+    }
+  ],
+  "run_id": "scripts_audit_20251219_004907",
+  "timestamp_utc": "2025-12-19T00:49:07Z"
+}

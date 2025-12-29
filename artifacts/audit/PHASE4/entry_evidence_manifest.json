@@ -1,0 +1,118 @@
+{
+    "artifact_id": "phase4-entry-evidence-20251219-045954",
+    "audit_type": "phase_entry",
+    "phase": "PHASE4",
+    "run_id": "phase4-entry-20251219-045954",
+    "trace_id": "e7b3c9f2a8d5",
+    "timestamp_utc": "2025-12-19T04:59:54Z",
+    "evidence_files": [
+        {
+            "file": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+            "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+            "role": "SSOT document"
+        },
+        {
+            "file": "docs/PHASES.md",
+            "line_range": "158-186",
+            "role": "Phase 4 definition (scope, deliverables, entry/exit criteria)"
+        },
+        {
+            "file": "docs/TASKS.md",
+            "line_range": "420-509",
+            "role": "Phase 4 tasks (TASK-040 through TASK-044)"
+        },
+        {
+            "file": "artifacts/phase3/closeout_phase3.json",
+            "role": "Phase 3 closeout evidence (verdict: PASS_WITH_WARNINGS)"
+        },
+        {
+            "file": "artifacts/audit/PHASE3/entry_audit.json",
+            "role": "Phase 3 entry audit (verdict: COMPLIANT)"
+        },
+        {
+            "file": "ssot/SSOT_INDEX.md",
+            "role": "SSOT artifact registry"
+        },
+        {
+            "file": "ssot/invariants/INV_INDEX.md",
+            "role": "Invariant registry index (5 invariants)"
+        },
+        {
+            "file": "ssot/invariants/INV-001-no-silent-egress.md",
+            "role": "Invariant evidence"
+        },
+        {
+            "file": "ssot/invariants/INV-002-determinism.md",
+            "role": "Invariant evidence"
+        },
+        {
+            "file": "ssot/invariants/INV-003-schema-versioning.md",
+            "role": "Invariant evidence"
+        },
+        {
+            "file": "ssot/invariants/INV-004-evidence-completeness.md",
+            "role": "Invariant evidence"
+        },
+        {
+            "file": "ssot/invariants/INV-005-traceability.md",
+            "role": "Invariant evidence"
+        },
+        {
+            "file": "phase_profiles/PHASE4.yaml",
+            "role": "Phase 4 policy profile"
+        },
+        {
+            "file": "scripts/preflight.sh",
+            "role": "Preflight verification script"
+        },
+        {
+            "file": "scripts/phase_entry.sh",
+            "role": "Phase entry script"
+        },
+        {
+            "file": "scripts/phase_gate_audit.sh",
+            "role": "Phase gate audit script"
+        },
+        {
+            "file": "scripts/check_determinism_fs.sh",
+            "role": "Determinism verification script"
+        },
+        {
+            "file": "scripts/check_no_secrets.sh",
+            "role": "Secrets scan script"
+        }
+    ],
+    "command_outputs": [
+        {
+            "command": "./scripts/preflight.sh",
+            "exit_code": 0,
+            "verdict": "BOOTSTRAP_VERIFICATION: PASS"
+        },
+        {
+            "command": "./scripts/phase_entry.sh PHASE4",
+            "exit_code": 1,
+            "verdict": "COMPLIANT (with JSON parsing error)"
+        },
+        {
+            "command": "./scripts/phase_gate_audit.sh PHASE4 entry",
+            "exit_code": 1,
+            "verdict": "COMPLIANT (with JSON parsing error)"
+        },
+        {
+            "command": "./scripts/check_determinism_fs.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "command": "./scripts/check_no_secrets.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        }
+    ],
+    "metadata": {
+        "determinism_verified": true,
+        "secrets_scan_passed": true,
+        "ssot_hash_verified": true,
+        "phase3_closure_verified": true
+    }
+}

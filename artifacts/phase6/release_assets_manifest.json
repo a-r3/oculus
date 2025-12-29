@@ -1,0 +1,43 @@
+{
+    "artifact_id": "release_assets_manifest",
+    "assets": [
+        {
+            "asset_type": "binary",
+            "checksum_sha256": "checksum_in_tarball",
+            "name": "oculus_dev-c024e56_linux_amd64",
+            "path": "build/oculus_dev-c024e56_linux_amd64",
+            "platform": "linux/amd64",
+            "size_bytes": 6057984
+        },
+        {
+            "asset_type": "tarball",
+            "checksum_sha256": "502b985e8112ca83e3c3f96c582c43d72b49c47b260da66fc0923fb1720fc407",
+            "name": "oculus_dev-c024e56_linux_amd64.tar.gz",
+            "path": "dist/oculus_dev-c024e56_linux_amd64.tar.gz",
+            "platform": "linux/amd64",
+            "size_bytes": 2355171
+        },
+        {
+            "asset_type": "checksum",
+            "name": "oculus_dev-c024e56_linux_amd64.tar.gz.sha256",
+            "path": "dist/oculus_dev-c024e56_linux_amd64.tar.gz.sha256",
+            "size_bytes": 104
+        },
+        {
+            "asset_type": "manifest",
+            "name": "package_manifest.json",
+            "path": "dist/package_manifest.json",
+            "size_bytes": 514
+        }
+    ],
+    "build_info": {
+        "build_time_utc": "2025-12-29T15:04:16Z",
+        "commit": "c024e56",
+        "version": "dev-c024e56"
+    },
+    "generated_time_utc": "2025-12-29T15:05:00Z",
+    "notes": "SBOM not generated (requires syft installation). Vulnerability scan not executed (requires govulncheck installation). Scripts ready for CI integration.",
+    "release_readiness": "NOT_READY",
+    "release_readiness_notes": "Packaging complete. Requires: 1) Install syft and run generate_sbom.sh, 2) Install govulncheck and run vuln_scan.sh, 3) Complete RELEASE_CHECKLIST.md verification, 4) All gates PASS.",
+    "run_id": "phase6_impl_20251229_150500"
+}

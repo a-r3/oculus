@@ -1,0 +1,40 @@
+version: 1
+phase_id: PHASE7
+description: "UI/UX phase: CLI/TUI spec and report contracts are authoritative and must exist."
+
+modes:
+  entry:
+    required_files:
+      - docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md
+      - docs/OPERATING_RULES.md
+      - docs/QUALITY_GATES.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-UX-DOC-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -f "docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md"'
+        expected_rc: 0
+        severity_on_fail: S1
+
+  closeout:
+    required_files:
+      - docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-UX-DOC-HAS-H1
+        type: md_has_h1
+        files:
+          - docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md
+        severity_on_fail: S3
+
+      - id: G-UX-DOC-CONTAINS-CLI-TUI-MARKER
+        type: cmd
+        cmd: bash -lc "grep -qiE 'CLI|TUI|Report' 'docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md'"
+        expected_rc: 0
+        severity_on_fail: S2

@@ -1,0 +1,67 @@
+version: 1
+phase_id: PHASE2
+description: "Architecture baseline + KG schema v0.1 defined, with ADR for storage."
+
+modes:
+  entry:
+    required_files:
+      - artifacts/sot/sot_index.json
+      - ssot/schemas/SCHEMA_REGISTRY.md
+      - ssot/architecture/ADR_INDEX.md
+      - docs/QUALITY_GATES.md
+      - .antigravity/rules.md
+      - .antigravity/definitions/tool_allowlists.yaml
+      - .antigravity/definitions/finding_taxonomy.yaml
+      - .antigravity/definitions/audit_requirements.yaml
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-PREV-BOOTSTRAP-PASS
+        type: cmd
+        cmd: ./scripts/verify_bootstrap.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "BOOTSTRAP_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+
+      - id: G-YAML-PARSE
+        type: yaml_parse
+        files:
+          - .antigravity/definitions/tool_allowlists.yaml
+          - .antigravity/definitions/finding_taxonomy.yaml
+          - .antigravity/definitions/audit_requirements.yaml
+        severity_on_fail: S1
+
+      - id: G-SOT-INDEX-JSON-CANON
+        type: json_canonical_jq
+        files:
+          - artifacts/sot/sot_index.json
+        severity_on_fail: S2
+
+  closeout:
+    required_files:
+      - ssot/schemas/SCHEMA_REGISTRY.md
+      - ssot/architecture/ADR_INDEX.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-ADR-001-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -f ssot/architecture/ADR-001.md'
+        expected_rc: 0
+        severity_on_fail: S1
+
+      - id: G-KG-SCHEMA-V01-MARKER
+        type: cmd
+        cmd: bash -lc "grep -qE 'KG Schema v0\\.1|Schema v0\\.1' ssot/schemas/SCHEMA_REGISTRY.md"
+        expected_rc: 0
+        severity_on_fail: S1
+
+      - id: G-ADR-INDEX-REFERS-ADR-001
+        type: cmd
+        cmd: bash -lc "grep -q 'ADR-001' ssot/architecture/ADR_INDEX.md"
+        expected_rc: 0
+        severity_on_fail: S2

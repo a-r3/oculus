@@ -1,0 +1,69 @@
+{
+  "artifact_id": "phase3-closeout",
+  "files": [
+    {
+      "path": "artifacts/phase3/closeout_commands_to_run.md",
+      "sha256": "35af66f5c4c1aeb40836f0898da30a9eb569b270045287b61975b41fda26f35e"
+    },
+    {
+      "path": "artifacts/phase3/closeout_phase3.json",
+      "sha256": "8ffbef919a25de2f76f25729246911bcf9477f0bb9832956d159361fc741a03e"
+    },
+    {
+      "path": "artifacts/phase3/closeout_phase3.md",
+      "sha256": "d8fc816ea7125d18610fe2da90d76a21fb890b3b730624e46da12c5939e9c14b"
+    },
+    {
+      "path": "docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "pkg/cli/pbt.go",
+      "sha256": "c90810d26818d39a68ae3e573397cbb54bb8b3b1b565d170abde3136cf3fc3b8"
+    },
+    {
+      "path": "pkg/cli/pbt_run.go",
+      "sha256": "1d53725574aca3cc3280bf92a352b1539414fa45e2ebeff1063459307c53db30"
+    },
+    {
+      "path": "pkg/cli/pbt_scaffold.go",
+      "sha256": "669cefc1882fa17ea5e07aee62bfc32efc1c634fc38e334e40be9ffb26904a74"
+    },
+    {
+      "path": "pkg/pbt/executor/evidence.go",
+      "sha256": "7be0c77759c0876fe688d0852a5deb48da51cad3420af7a30cffc6fb56978ac9"
+    },
+    {
+      "path": "pkg/pbt/generator/scaffold.go",
+      "sha256": "685b66888a16c1a6c86184e87c8da8a3ee0d4804f60d1f81e4cb9cf0f9af3361"
+    },
+    {
+      "path": "ssot/invariants/INV-001-no-silent-egress.md",
+      "sha256": "3041e01953c14bdf3e95a3e87963551ff70e951e1122cec9f0eb62800401b084"
+    },
+    {
+      "path": "ssot/invariants/INV-002-determinism.md",
+      "sha256": "9f246b7f37219a9a5c4820234886b17340060b0e14ec2919f3564110fad3d934"
+    },
+    {
+      "path": "ssot/invariants/INV-003-schema-versioning.md",
+      "sha256": "18a636fd4dbc07dc9fed778bb1ea6f67ebf420783e8b46036f438b26a1158c2e"
+    },
+    {
+      "path": "ssot/invariants/INV-004-evidence-completeness.md",
+      "sha256": "af3c5841d7d20b0489fc989cc927f749d59ea734fcf158cdb19b9561712167ac"
+    },
+    {
+      "path": "ssot/invariants/INV-005-traceability.md",
+      "sha256": "f80bff68716e399154b6373c7442197344a10956f92e170fba61450f60377886"
+    },
+    {
+      "path": "ssot/invariants/INV_INDEX.md",
+      "sha256": "53c1efc67e742b554aca5a3e1126d943d01de23103fc8b50ab708cb4d4f5895c"
+    }
+  ],
+  "mode": "closeout",
+  "phase": "PHASE3",
+  "run_id": "phase3close_20251219_044605",
+  "timestamp_utc": "2025-12-19T04:46:05Z"
+}

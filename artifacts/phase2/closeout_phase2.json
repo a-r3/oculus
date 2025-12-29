@@ -1,0 +1,198 @@
+{
+    "audit_id": "phase2-closeout-1734583206",
+    "audit_type": "phase_closeout",
+    "phase": "PHASE2",
+    "run_id": "phase2-closeout-1734583206-a8c3f12d",
+    "trace_id": "d4e9f2a7b1c8e3f6",
+    "timestamp_utc": "2025-12-19T03:26:06Z",
+    "mode": "SAFE",
+    "sot": {
+        "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    "repo_ref": "HEAD",
+    "policy_profile": [
+        "base",
+        "PHASE2"
+    ],
+    "verdict": "COMPLIANT",
+    "summary": {
+        "gates_total": 8,
+        "gates_pass": 8,
+        "gates_warn": 0,
+        "gates_block": 0,
+        "deliverables_total": 4,
+        "deliverables_complete": 4,
+        "exit_criteria_total": 3,
+        "exit_criteria_met": 3,
+        "findings_s0": 0,
+        "findings_s1": 0,
+        "findings_s2": 0,
+        "findings_s3": 0
+    },
+    "gates": [
+        {
+            "gate_id": "G-SSOT-CONFLICT",
+            "description": "SoT contradictions detected",
+            "verdict": "PASS",
+            "evidence": "No conflicts between PHASES.md Phase 2 and deliverables"
+        },
+        {
+            "gate_id": "G-TRACEABILITY",
+            "description": "Deliverable to SoT linkage",
+            "verdict": "PASS",
+            "evidence": "All 4 deliverables traceable to PHASES.md:100-104"
+        },
+        {
+            "gate_id": "G-DETERMINISM",
+            "description": "Blast radius outputs stable",
+            "verdict": "PASS",
+            "evidence": "Snapshot tests: 2/2 PASS, outputs match golden files"
+        },
+        {
+            "gate_id": "G-SCHEMA",
+            "description": "BLAST-SCHEMA versioning",
+            "verdict": "PASS",
+            "evidence": "BLAST-SCHEMA-0.1.md exists, registered in SCHEMA_REGISTRY"
+        },
+        {
+            "gate_id": "G-SECRETS",
+            "description": "No secret leakage",
+            "verdict": "PASS",
+            "evidence": "No secrets in Phase 2 code or outputs"
+        },
+        {
+            "gate_id": "G-EVIDENCE",
+            "description": "Manifest with checksums",
+            "verdict": "PASS",
+            "evidence": "artifacts/phase2/closeout_evidence_manifest.txt generated"
+        },
+        {
+            "gate_id": "G-NO-EGRESS",
+            "description": "No network calls",
+            "verdict": "PASS",
+            "evidence": "Blast radius + TUI are local-only"
+        },
+        {
+            "gate_id": "G-CHANGE-CONTROL",
+            "description": "ADR/CR where applicable",
+            "verdict": "PASS",
+            "evidence": "No breaking changes in Phase 2"
+        }
+    ],
+    "deliverables": [
+        {
+            "id": "PHASE2-DEL-001",
+            "name": "oculus blast-radius command with JSON output",
+            "status": "COMPLETE",
+            "evidence": "Command exists, outputs BLAST-SCHEMA-0.1 JSON",
+            "verification_cmd": "./bin/oculus blast-radius --help"
+        },
+        {
+            "id": "PHASE2-DEL-002",
+            "name": "Blast radius report schema in SCHEMA_REGISTRY",
+            "status": "COMPLETE",
+            "evidence": "BLAST-SCHEMA-0.1.md (204 lines), registered",
+            "verification_cmd": "grep BLAST-SCHEMA ssot/schemas/SCHEMA_REGISTRY.md"
+        },
+        {
+            "id": "PHASE2-DEL-003",
+            "name": "oculus view TUI with architecture panel",
+            "status": "COMPLETE",
+            "evidence": "TUI with browse/detail/blast/help modes (293 lines)",
+            "verification_cmd": "./bin/oculus view --help"
+        },
+        {
+            "id": "PHASE2-DEL-004",
+            "name": "Snapshot test suite for blast radius reproducibility",
+            "status": "COMPLETE",
+            "evidence": "snapshot_test.go with 2 tests, both passing",
+            "verification_cmd": "go test ./pkg/blast/ -run TestBlastRadiusSnapshot"
+        }
+    ],
+    "exit_criteria": [
+        {
+            "criterion": "G-DETERMINISM: PASS (blast radius outputs stable)",
+            "status": "MET",
+            "evidence": "Snapshot tests verify determinism: 2/2 PASS"
+        },
+        {
+            "criterion": "G-SCHEMA: PASS (report schema versioned)",
+            "status": "MET",
+            "evidence": "BLAST-SCHEMA-0.1 exists and versioned"
+        },
+        {
+            "criterion": "Blast radius reproducible across runs",
+            "status": "MET",
+            "evidence": "Verified via snapshot tests"
+        }
+    ],
+    "findings": [],
+    "evidence_pack": {
+        "manifest_path": "artifacts/phase2/closeout_evidence_manifest.txt",
+        "commands_path": "artifacts/phase2/commands_to_run.md",
+        "audit_json_path": "artifacts/phase2/closeout_phase2.json",
+        "audit_md_path": "artifacts/phase2/closeout_phase2.md"
+    },
+    "code_statistics": {
+        "total_lines": 773,
+        "files": [
+            {
+                "path": "pkg/blast/blast.go",
+                "lines": 138
+            },
+            {
+                "path": "pkg/blast/blast_test.go",
+                "lines": 147
+            },
+            {
+                "path": "pkg/blast/snapshot_test.go",
+                "lines": 101
+            },
+            {
+                "path": "pkg/tui/model.go",
+                "lines": 293
+            },
+            {
+                "path": "ssot/schemas/BLAST-SCHEMA-0.1.md",
+                "lines": 204
+            }
+        ]
+    },
+    "test_results": {
+        "total_tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "details": [
+            {
+                "suite": "blast_algorithm",
+                "tests": 6,
+                "status": "PASS"
+            },
+            {
+                "suite": "blast_snapshot",
+                "tests": 2,
+                "status": "PASS"
+            }
+        ]
+    },
+    "next_actions": [
+        {
+            "step": 1,
+            "action": "Mark Phase 2 as COMPLETE in docs/PHASES.md",
+            "required": true
+        },
+        {
+            "step": 2,
+            "action": "Optional: commit Phase 2 deliverables to git",
+            "required": false
+        },
+        {
+            "step": 3,
+            "action": "Proceed to Phase 3 entry verification",
+            "required": false
+        }
+    ],
+    "phase_status": "READY_TO_SEAL",
+    "closeout_approved": true
+}

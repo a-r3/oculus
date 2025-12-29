@@ -1,0 +1,60 @@
+{
+    "artifact_id": "phase4-evidence-task041-20251229-165547",
+    "evidence_files": [
+        {
+            "file": "pkg/report/types.go",
+            "role": "Report types",
+            "sha256": "2002e32a2eb028acf83ca024052c35e950b9cd74dddbb8b94df2340cfbd0a536"
+        },
+        {
+            "file": "pkg/report/generator.go",
+            "role": "Report generator logic",
+            "sha256": "c3a415b9e24c110811c790545bdc1840c7221ef742d7a468830a5b5e611a64da"
+        },
+        {
+            "file": "pkg/report/json.go",
+            "role": "JSON serializer",
+            "sha256": "2e229a97dfa84652596e3c6ba14b416c0b4f6dd68a10f1103d61d4e21dc643fd"
+        },
+        {
+            "file": "pkg/report/markdown.go",
+            "role": "Markdown formatter",
+            "sha256": "0f92b9737eb541ddd184bc3b04a798488ab013ae6e32a9ce79db3ef6361f1625"
+        },
+        {
+            "file": "pkg/report/generator_test.go",
+            "role": "Unit tests",
+            "sha256": "3f760274095944b4868b3ede347380193b2a4e383e1e4bbfbe263f6e30ec157f"
+        },
+        {
+            "file": "ssot/schemas/GATE-REPORT-SCHEMA-0.1.md",
+            "role": "Schema definition"
+        }
+    ],
+    "metadata": {
+        "determinism_verified": true,
+        "phase": "PHASE4",
+        "run_id": "phase4-task041-20251229-165547",
+        "secrets_scan_passed": true,
+        "task_id": "TASK-041",
+        "tests_passed": true,
+        "timestamp_utc": "2025-12-29T16:55:47Z"
+    },
+    "verification_commands": [
+        {
+            "command": "./scripts/check_no_secrets.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "command": "./scripts/check_determinism_fs.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "command": "go test -v ./pkg/report/",
+            "exit_code": 0,
+            "verdict": "PASS (3/3 tests)"
+        }
+    ]
+}

@@ -1,0 +1,259 @@
+#!/usr/bin/env bash
+# scripts/oc - Oculus CLI wrapper for improved developer experience
+# Provides thin, deterministic wrapper around Oculus governance scripts
+set -euo pipefail
+
+# Source common library
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/lib/common.sh" || {
+  echo "ERROR: Cannot load lib/common.sh" >&2
+  exit 3
+}
+
+# ============================================================================
+# CONSTANTS
+# ============================================================================
+readonly VERSION="1.0.0"
+readonly REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# ============================================================================
+# SOT PATH RESOLUTION
+# ============================================================================
+# Priority:
+# 1. $SOT_PATH environment variable
+# 2. Extract from .antigravity/rules.md
+# 3. Fail with helpful error
+resolve_sot_path() {
+  # Priority 1: Environment variable
+  if [[ -n "${SOT_PATH:-}" ]]; then
+    if [[ -f "$SOT_PATH" ]]; then
+      echo "$SOT_PATH"
+      return 0
+    else
+      err "SOT_PATH is set but file not found: $SOT_PATH"
+      return 1
+    fi
+  fi
+  
+  # Priority 2: Extract from .antigravity/rules.md
+  local rules_file="$REPO_ROOT/.antigravity/rules.md"
+  if [[ -f "$rules_file" ]]; then
+    # Look for SoT path in rules.md (common pattern: "SoT: path/to/file")
+    local extracted
+    extracted="$(grep -E 'Single Source of Truth.*:.*DOC-01' "$rules_file" | head -1 | sed -E 's/.*`([^`]+)`.*file.*/\1/' || true)"
+    
+    if [[ -z "$extracted" ]]; then
+      # Fallback: look for standard location
+      extracted="docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md"
+    fi
+    
+    if [[ -f "$REPO_ROOT/$extracted" ]]; then
+      echo "$REPO_ROOT/$extracted"
+      return 0
+    fi
+  fi
+  
+  # Priority 3: Try default location
+  local default_sot="$REPO_ROOT/docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md"
+  if [[ -f "$default_sot" ]]; then
+    echo "$default_sot"
+    return 0
+  fi
+  
+  # Fail with helpful message
+  err "Cannot resolve SoT path. Please either:"
+  err "  1) Set SOT_PATH environment variable, or"
+  err "  2) Ensure .antigravity/rules.md exists with SoT reference, or"
+  err "  3) Place SoT at: docs/oculus/DOC-01 — SSOT Charter..."
+  return 1
+}
+
+# ============================================================================
+# HELP TEXT
+# ============================================================================
+show_main_help() {
+  cat <<'HELP'
+oc - Oculus CLI
+
+A thin wrapper around Oculus governance scripts for improved developer experience.
+
+USAGE:
+  oc <command> [<args>]
+
+COMMANDS:
+  preflight              Run pre-flight checks (tools, bootstrap, determinism, secrets)
+  phase entry <PHASE>    Run phase entry audit
+  phase closeout <PHASE> Run phase closeout audit
+  gate audit <PHASE> <entry|closeout>
+                         Run phase gate audit directly
+  help                   Show this help message
+  version                Show version information
+
+EXAMPLES:
+  # Run preflight checks
+  oc preflight
+
+  # Run Phase 1 entry audit
+  oc phase entry PHASE1
+
+  # Run Phase 2 closeout audit
+  oc phase closeout PHASE2
+
+  # Run gate audit directly (advanced)
+  oc gate audit PHASE1 entry
+
+ENVIRONMENT:
+  SOT_PATH    Path to Single Source of Truth document
+              If not set, will be resolved from .antigravity/rules.md
+
+EXIT CODES:
+  0  PASS     - All checks passed
+  1  WARN     - Warnings present but non-blocking
+  2  BLOCK    - Critical issues, cannot proceed
+  3  USAGE    - Usage error (missing/invalid arguments)
+
+NOTES:
+  - This is a thin wrapper; actual work is done by scripts/*.sh
+  - SoT path resolution priority: $SOT_PATH > .antigravity/rules.md > default location
+  - For advanced usage, call scripts directly (e.g., ./scripts/preflight.sh)
+
+For more information, see: scripts/README.md
+HELP
+}
+
+show_version() {
+  echo "oc version $VERSION"
+  echo "Oculus governance scripts wrapper"
+}
+
+# ============================================================================
+# COMMAND HANDLERS
+# ============================================================================
+
+cmd_preflight() {
+  local sot_path
+  sot_path="$(resolve_sot_path)" || exit "$EXIT_USAGE"
+  
+  say "Running preflight with SoT: $sot_path"
+  exec "$SCRIPT_DIR/preflight.sh" "$sot_path"
+}
+
+cmd_phase_entry() {
+  local phase="${1:-}"
+  if [[ -z "$phase" ]]; then
+    err "Missing PHASE argument"
+    say "Usage: oc phase entry <PHASE>"
+    exit "$EXIT_USAGE"
+  fi
+  
+  local sot_path
+  sot_path="$(resolve_sot_path)" || exit "$EXIT_USAGE"
+  
+  say "Running phase entry audit for $phase with SoT: $sot_path"
+  exec "$SCRIPT_DIR/phase_entry.sh" "$sot_path" "$phase"
+}
+
+cmd_phase_closeout() {
+  local phase="${1:-}"
+  if [[ -z "$phase" ]]; then
+    err "Missing PHASE argument"
+    say "Usage: oc phase closeout <PHASE>"
+    exit "$EXIT_USAGE"
+  fi
+  
+  local sot_path
+  sot_path="$(resolve_sot_path)" || exit "$EXIT_USAGE"
+  
+  say "Running phase closeout audit for $phase with SoT: $sot_path"
+  exec "$SCRIPT_DIR/phase_closeout.sh" "$sot_path" "$phase"
+}
+
+cmd_gate_audit() {
+  local phase="${1:-}"
+  local mode="${2:-}"
+  
+  if [[ -z "$phase" || -z "$mode" ]]; then
+    err "Missing arguments"
+    say "Usage: oc gate audit <PHASE> <entry|closeout>"
+    exit "$EXIT_USAGE"
+  fi
+  
+  if [[ "$mode" != "entry" && "$mode" != "closeout" ]]; then
+    err "Invalid mode: $mode (must be 'entry' or 'closeout')"
+    exit "$EXIT_USAGE"
+  fi
+  
+  local sot_path
+  sot_path="$(resolve_sot_path)" || exit "$EXIT_USAGE"
+  
+  say "Running gate audit for $phase ($mode) with SoT: $sot_path"
+  exec "$SCRIPT_DIR/phase_gate_audit.sh" "$sot_path" "$phase" "$mode"
+}
+
+# ============================================================================
+# MAIN DISPATCHER
+# ============================================================================
+
+main() {
+  local command="${1:-}"
+  
+  # Handle no arguments or help
+  if [[ -z "$command" || "$command" == "help" || "$command" == "--help" || "$command" == "-h" ]]; then
+    show_main_help
+    exit "$EXIT_PASS"
+  fi
+  
+  # Handle version
+  if [[ "$command" == "version" || "$command" == "--version" || "$command" == "-v" ]]; then
+    show_version
+    exit "$EXIT_PASS"
+  fi
+  
+  # Dispatch to command handlers
+  case "$command" in
+    preflight)
+      cmd_preflight
+      ;;
+    
+    phase)
+      local subcommand="${2:-}"
+      shift 2 || true
+      
+      case "$subcommand" in
+        entry)
+          cmd_phase_entry "$@"
+          ;;
+        closeout)
+          cmd_phase_closeout "$@"
+          ;;
+        *)
+          err "Unknown phase subcommand: $subcommand"
+          say "Valid subcommands: entry, closeout"
+          say "Usage: oc phase <entry|closeout> <PHASE>"
+          exit "$EXIT_USAGE"
+          ;;
+      esac
+      ;;
+    
+    gate)
+      local subcommand="${2:-}"
+      if [[ "$subcommand" != "audit" ]]; then
+        err "Unknown gate subcommand: $subcommand"
+        say "Usage: oc gate audit <PHASE> <entry|closeout>"
+        exit "$EXIT_USAGE"
+      fi
+      shift 2 || true
+      cmd_gate_audit "$@"
+      ;;
+    
+    *)
+      err "Unknown command: $command"
+      say ""
+      say "Run 'oc help' for usage information"
+      exit "$EXIT_USAGE"
+      ;;
+  esac
+}
+
+# Run main
+main "$@"

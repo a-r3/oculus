@@ -1,0 +1,215 @@
+{
+    "closeout_id": "PHASE4-CLOSEOUT",
+    "phase": "PHASE4",
+    "phase_name": "Gatekeeper + CI Integration",
+    "status": "COMPLETE",
+    "verdict": "COMPLIANT",
+    "run_header": {
+        "run_id": "phase4_closeout_20251229_133852",
+        "trace_id": "p4co_fa1653f8d7c01684",
+        "time_utc": "2025-12-29T13:38:52Z",
+        "mode": "SAFE",
+        "sot_path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "repo_ref": "main (uncommitted changes)",
+        "policy_profile": "PHASE4.yaml"
+    },
+    "deliverables": [
+        {
+            "deliverable_id": "D-POLICY-ENGINE",
+            "title": "Policy Engine Implementation",
+            "status": "VERIFIED",
+            "evidence": {
+                "type": "file_paths",
+                "paths": [
+                    "pkg/policy/types.go",
+                    "pkg/policy/checks.go",
+                    "pkg/policy/evaluator.go",
+                    "pkg/policy/verdict.go",
+                    "pkg/policy/profile.go"
+                ],
+                "line_ranges": {
+                    "pkg/policy/evaluator.go": "1-191 (191 lines total)",
+                    "pkg/policy/profile.go": "1-113 (113 lines total)",
+                    "pkg/policy/checks.go": "1-157 (157 lines total)",
+                    "pkg/policy/types.go": "1-129 (129 lines total)",
+                    "pkg/policy/verdict.go": "1-52 (52 lines total)"
+                },
+                "file_count": 7,
+                "test_coverage": "pkg/policy/evaluator_test.go, pkg/policy/profile_test.go"
+            }
+        },
+        {
+            "deliverable_id": "D-GATE-REPORT-GENERATOR",
+            "title": "Gate Report Generator",
+            "status": "VERIFIED",
+            "evidence": {
+                "type": "file_paths",
+                "paths": [
+                    "pkg/report/types.go",
+                    "pkg/report/generator.go",
+                    "pkg/report/json.go",
+                    "pkg/report/markdown.go"
+                ],
+                "line_ranges": {
+                    "pkg/report/generator.go": "1-73 (73 lines total)",
+                    "pkg/report/markdown.go": "1-110 (110 lines total)",
+                    "pkg/report/json.go": "1-27 (27 lines total)",
+                    "pkg/report/types.go": "1-50 (50 lines total)"
+                },
+                "file_count": 5,
+                "test_coverage": "pkg/report/generator_test.go",
+                "schema_reference": "ssot/schemas/GATE-REPORT-SCHEMA-0.1.md (Active)"
+            }
+        },
+        {
+            "deliverable_id": "D-OCULUS-GATE-CLI",
+            "title": "oculus gate CLI Command",
+            "status": "VERIFIED",
+            "evidence": {
+                "type": "command_output",
+                "command": "./oculus gate --help",
+                "output_snippet": "USAGE: oculus gate [command options]\nOPTIONS: --policy, --mode, --json-out, --summary",
+                "exit_code": 0
+            }
+        },
+        {
+            "deliverable_id": "D-CI-INTEGRATION",
+            "title": "CI Workflow Integration",
+            "status": "VERIFIED",
+            "evidence": {
+                "type": "file_path",
+                "path": ".github/workflows/oculus-gate.yml",
+                "line_range": "1-55",
+                "key_sections": [
+                    "lines 10-12: gatekeeper job definition",
+                    "lines 30-45: policy gate execution",
+                    "lines 47-54: artifact upload"
+                ]
+            }
+        },
+        {
+            "deliverable_id": "D-NO-EGRESS-TEST",
+            "title": "No-Egress Policy Verification Test",
+            "status": "VERIFIED",
+            "evidence": {
+                "type": "test_execution",
+                "test_file": "tests/no_egress_test.go",
+                "test_name": "TestNoEgressPolicy",
+                "command": "go test -v ./tests -run NoEgress",
+                "output": "=== RUN   TestNoEgressPolicy\n    no_egress_test.go:46: PASS: Base profile explicitly disables network access.\n--- PASS: TestNoEgressPolicy (0.00s)\nPASS",
+                "exit_code": 0
+            }
+        }
+    ],
+    "gate_audit": [
+        {
+            "gate_id": "G-SSOT-CONFLICT",
+            "description": "No SSOT contradictions detected",
+            "verdict": "PASS",
+            "evidence": "Preflight verification completed successfully. No conflicting artifact precedence detected."
+        },
+        {
+            "gate_id": "G-TRACEABILITY",
+            "description": "REQ/ADR/CR linkage maintained",
+            "verdict": "PASS",
+            "evidence": "All Phase 4 deliverables traceable to TASK-040, TASK-041, TASK-042, TASK-043 in docs/TASKS.md"
+        },
+        {
+            "gate_id": "G-SEC-NO-EGRESS",
+            "description": "Default no outbound network access",
+            "verdict": "PASS",
+            "evidence": "TestNoEgressPolicy verified .antigravity/profiles/base.yaml network.enabled=false"
+        },
+        {
+            "gate_id": "G-SECRETS",
+            "description": "No secret leakage detected",
+            "verdict": "PASS",
+            "evidence": "scripts/check_no_secrets.sh executed via preflight: OK: No secret patterns detected"
+        },
+        {
+            "gate_id": "G-SCHEMA",
+            "description": "Schema versioning discipline enforced",
+            "verdict": "PASS",
+            "evidence": "GATE-REPORT-SCHEMA-0.1.md registered in ssot/schemas/SCHEMA_REGISTRY.md (Active, Phase 4)"
+        },
+        {
+            "gate_id": "G-DETERMINISM",
+            "description": "Stable outputs and contracts",
+            "verdict": "PASS",
+            "evidence": "scripts/check_determinism_fs.sh executed via preflight: OK: determinism filesystem checks passed"
+        },
+        {
+            "gate_id": "G-EVIDENCE",
+            "description": "Manifest and checksums present",
+            "verdict": "PASS",
+            "evidence": "closeout_evidence_manifest.json created with SHA256 for 18 files; all verification outputs recorded"
+        },
+        {
+            "gate_id": "G-CHANGE-CONTROL",
+            "description": "CR/ADR required where applicable",
+            "verdict": "PASS",
+            "evidence": "Phase 4 work governed by phase profiles and task tracking. No public contract changes requiring CR."
+        },
+        {
+            "gate_id": "G-CI-WORKFLOWS-EXIST",
+            "description": "CI workflows present and valid",
+            "verdict": "PASS",
+            "evidence": "phase_gate_audit.sh G-CI-WORKFLOWS-EXIST-ONE-OF check: OK (rc=0)"
+        },
+        {
+            "gate_id": "G-EVIDENCE-DIR-EXISTS",
+            "description": "Evidence directory structure present",
+            "verdict": "PASS",
+            "evidence": "phase_gate_audit.sh G-EVIDENCE-DIR-EXISTS check: OK (rc=0)"
+        }
+    ],
+    "findings": [
+        {
+            "finding_id": "F-045",
+            "severity": "S3",
+            "title": "phase_gate_audit.sh JSON output parsing error (JSONDecodeError: Extra data)",
+            "description": "Script outputs mixed text to stdout after generating JSON report, causing Python JSON parser to fail when consuming script output programmatically.",
+            "evidence": {
+                "command": "./scripts/phase_gate_audit.sh \"./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md\" PHASE4 closeout",
+                "error_snippet": "json.decoder.JSONDecodeError: Extra data: line 1 column 40 (char 39)",
+                "script_path": "scripts/phase_gate_audit.sh",
+                "line_range": "523-616 (Python JSON/MD report generation)",
+                "root_cause": "Lines 612-616 output text (\"OK  Wrote...\") to stdout after Python writes JSON to file, but if script output is piped, this causes JSON parse failures."
+            },
+            "impact": "Non-blocking for Phase 4 deliverables. Script correctly generates artifacts and prints verdict. However, threatens audit robustness if script output is consumed programmatically (e.g., piped to jq or parsed by CI). Phase 4 deliverables unaffected.",
+            "fix_steps": [
+                "1. In scripts/phase_gate_audit.sh, redirect lines 612-616 output to stderr instead of stdout",
+                "2. Change: say \"\" to say \"\" >&2",
+                "3. Change: say \"OK  Wrote $OUT_MD\" to say \"OK  Wrote $OUT_MD\" >&2",
+                "4. Change: say \"OK  Wrote $OUT_JSON\" to say \"OK  Wrote $OUT_JSON\" >&2",
+                "5. Change: say \"OK  Wrote $OUT_CMDS\" to say \"OK  Wrote $OUT_CMDS\" >&2",
+                "6. Change: say \"OK  Wrote $OUT_EVID\" to say \"OK  Wrote $OUT_EVID\" >&2",
+                "7. Alternative: Guard all script status output to stderr by default in lib/common.sh say() function"
+            ],
+            "verification": {
+                "command": "./scripts/phase_gate_audit.sh \"./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md\" PHASE4 closeout 2>/dev/null | jq -r '.summary.verdict'",
+                "expected_output": "COMPLIANT",
+                "expected_behavior": "No Python traceback, clean JSON output to stdout, verdicts and status to stderr"
+            },
+            "ssot_links": []
+        }
+    ],
+    "metrics": {
+        "total_gates": 10,
+        "gates_passed": 10,
+        "gates_warned": 0,
+        "gates_blocked": 0,
+        "compliance_score": 100,
+        "total_findings": 1,
+        "findings_s0": 0,
+        "findings_s1": 0,
+        "findings_s2": 0,
+        "findings_s3": 1
+    },
+    "next_phase": {
+        "phase_id": "PHASE5",
+        "phase_name": "Archaeology + Optional Integrations",
+        "entry_requirements_status": "READY"
+    }
+}

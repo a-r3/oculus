@@ -1,0 +1,211 @@
+{
+    "audit_id": "phase4-entry-20251219-045954",
+    "entry_pack_version": "1.0",
+    "generated_utc": "2025-12-19T04:59:54Z",
+    "mode": "SAFE",
+    "phase": "PHASE4",
+    "phase_description": "Gatekeeper + CI Integration",
+    "phase_status": "READY_FOR_ENTRY",
+    "run_header": {
+        "repo_ref": "HEAD (not a git repo)",
+        "run_id": "phase4-entry-20251219-045954",
+        "sot_hash_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "sot_path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "time_utc": "2025-12-19T04:59:54Z",
+        "trace_id": "e7b3c9f2a8d5"
+    },
+    "scope": {
+        "allowed_actions": [
+            "Implement gatekeeper policy engine",
+            "Implement policy profiles",
+            "Create CI integration scripts",
+            "Implement gate reports"
+        ],
+        "deliverables": [
+            {
+                "description": "CLI command with PASS/WARN/BLOCK verdicts",
+                "status": "NOT_STARTED",
+                "task_id": "TASK-042",
+                "title": "oculus gate command"
+            },
+            {
+                "description": "System for loading and applying policy profiles",
+                "status": "NOT_STARTED",
+                "task_id": "TASK-040",
+                "title": "Policy profiles system"
+            },
+            {
+                "description": "JSON and human-readable gate reports",
+                "status": "NOT_STARTED",
+                "task_id": "TASK-041",
+                "title": "Gate reports"
+            },
+            {
+                "description": "Scripts for GitHub Actions or GitLab CI",
+                "status": "NOT_STARTED",
+                "task_id": "TASK-043",
+                "title": "CI integration scripts"
+            }
+        ],
+        "duration_estimate": "2-3 weeks",
+        "entry_criteria": [
+            "Phase 3 complete (evidence bundles, PBT working)"
+        ],
+        "exit_criteria": [
+            "G-EVIDENCE: PASS (gatekeeper requires evidence)",
+            "G-SEC-NO-EGRESS: PASS (default no-egress proven)",
+            "G-CI-READY: PASS (CI integration working)",
+            "Gatekeeper blocks changes missing evidence"
+        ],
+        "objective": "Implement gatekeeper policy engine and CI integration",
+        "source": "docs/PHASES.md:158-186"
+    },
+    "summary": {
+        "entry_approved": true,
+        "findings_by_severity": {
+            "S0": 0,
+            "S1": 1,
+            "S2": 1,
+            "S3": 0
+        },
+        "findings_total": 2,
+        "gates_block": 0,
+        "gates_pass": 11,
+        "gates_total": 11,
+        "gates_warn": 0,
+        "prerequisites_met": 7,
+        "prerequisites_total": 7,
+        "verdict": "PASS_WITH_WARNINGS"
+    },
+    "tasks": [
+        {
+            "acceptance_evidence": [
+                "Reads policy profiles from config",
+                "Evaluates rules against change sets",
+                "Returns PASS/WARN/BLOCK verdicts"
+            ],
+            "dependencies": [
+                "TASK-003"
+            ],
+            "gates": [],
+            "phase": "PHASE4",
+            "status": "NOT_STARTED",
+            "task_id": "TASK-040",
+            "title": "Implement Policy Engine"
+        },
+        {
+            "acceptance_evidence": [
+                "Reports include gate verdicts",
+                "Remediation steps included",
+                "Evidence paths linked",
+                "JSON schema defined"
+            ],
+            "dependencies": [
+                "TASK-040"
+            ],
+            "gates": [
+                "G-SCHEMA"
+            ],
+            "phase": "PHASE4",
+            "status": "NOT_STARTED",
+            "task_id": "TASK-041",
+            "title": "Implement Gate Report Generator"
+        },
+        {
+            "acceptance_evidence": [
+                "Command functional",
+                "Runs all enabled gates",
+                "Generates gate report",
+                "Exit code reflects verdict"
+            ],
+            "dependencies": [
+                "TASK-040",
+                "TASK-041",
+                "TASK-033"
+            ],
+            "gates": [
+                "G-EVIDENCE"
+            ],
+            "phase": "PHASE4",
+            "status": "NOT_STARTED",
+            "task_id": "TASK-042",
+            "title": "Implement oculus gate"
+        },
+        {
+            "acceptance_evidence": [
+                "CI script for at least one platform (GitHub Actions or GitLab CI)",
+                "Runs oculus gate",
+                "Fails pipeline on BLOCK verdict",
+                "Uploads evidence artifacts"
+            ],
+            "dependencies": [
+                "TASK-042"
+            ],
+            "gates": [
+                "G-CI-READY"
+            ],
+            "phase": "PHASE4",
+            "status": "NOT_STARTED",
+            "task_id": "TASK-043",
+            "title": "Create CI Integration Scripts"
+        },
+        {
+            "acceptance_evidence": [
+                "Test captures network traffic",
+                "Asserts zero outbound packets",
+                "Runs in CI",
+                "Test evidence stored"
+            ],
+            "dependencies": [
+                "TASK-013"
+            ],
+            "gates": [
+                "G-SEC-NO-EGRESS"
+            ],
+            "phase": "PHASE4",
+            "status": "NOT_STARTED",
+            "task_id": "TASK-044",
+            "title": "Implement No-Egress Validation Test"
+        }
+    ],
+    "verification": {
+        "artifacts_generated": [
+            "artifacts/audit/PHASE4/entry_audit.json",
+            "artifacts/audit/PHASE4/entry_audit.md",
+            "artifacts/audit/PHASE4/entry_commands_ran.md",
+            "artifacts/audit/PHASE4/entry_evidence_manifest.json",
+            "docs/PHASE4_entry_CHECKLIST.md",
+            "artifacts/phase4/phase4_entry_pack.json",
+            "artifacts/phase4/phase4_entry_pack.md"
+        ],
+        "commands_executed": [
+            "./scripts/preflight.sh",
+            "./scripts/phase_entry.sh PHASE4",
+            "./scripts/phase_gate_audit.sh PHASE4 entry",
+            "./scripts/check_determinism_fs.sh",
+            "./scripts/check_no_secrets.sh"
+        ],
+        "gates_passed": [
+            "G-SSOT-CONFLICT",
+            "G-TRACEABILITY",
+            "G-SEC-NO-EGRESS",
+            "G-SECRETS",
+            "G-SCHEMA",
+            "G-DETERMINISM",
+            "G-EVIDENCE",
+            "G-CHANGE-CONTROL",
+            "G-SSOT-PATH-EXISTS",
+            "G-PREV-BOOTSTRAP-PASS",
+            "G-PREV-PHASE3-COMPLETE"
+        ],
+        "prerequisites_verified": [
+            "Phase 3 complete (evidence bundles, PBT working)",
+            "Phase 0 complete (G-SSOT-CONFLICT, G-DETERMINISM PASS)",
+            "Phase 1 complete (KG determinism, schema versioning)",
+            "Phase 2 complete (determinism, schema discipline)",
+            "Required PHASE4 entry files exist",
+            "PHASE4 profile entry checks pass (required gates)",
+            "Evidence directory structure ready"
+        ]
+    }
+}

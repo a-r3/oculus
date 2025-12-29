@@ -1,0 +1,196 @@
+{
+  "files": [
+    {
+      "path": ".antigravity/definitions/audit_requirements.yaml",
+      "sha256": "7a330491f852230ade57ede9903aed4aaf984116e83b73cedec61a7a6fadfbd0"
+    },
+    {
+      "path": ".antigravity/definitions/audit_requirements.yaml.bak.2025-12-18T21-50-00Z",
+      "sha256": "3ba9796a89eef4ec9d86e20fabce3fffe5550da0df3c25a9cd2552d37fb33986"
+    },
+    {
+      "path": ".antigravity/definitions/finding_taxonomy.yaml",
+      "sha256": "68894381852e40e645459cc2e7dc4c1fecb58df07a93b842e59ae1ffa3f2940e"
+    },
+    {
+      "path": ".antigravity/definitions/finding_taxonomy.yaml.bak.2025-12-18T21-50-00Z",
+      "sha256": "7790d19e4bc972452358709d2458f288067d1619367ae4d90d5903748faa9269"
+    },
+    {
+      "path": ".antigravity/definitions/tool_allowlists.yaml",
+      "sha256": "2788fbb1d462bba4dc51ec08536ae7a7d5a2c4f6bb44e7410b26995bfd456ce1"
+    },
+    {
+      "path": ".antigravity/definitions/tool_allowlists.yaml.bak.2025-12-18T21-50-00Z",
+      "sha256": "e6f27fdc8677d795e7b05771c9c19c1778623105d9a577f0375af2d8969fba00"
+    },
+    {
+      "path": ".antigravity/profiles/README.md",
+      "sha256": "96a9ecb0933396e432c319ea61e950f846c7c17a140872006b039c61b8e1a642"
+    },
+    {
+      "path": ".antigravity/profiles/base.yaml",
+      "sha256": "9f41f1c1eb6109e0dc3db39d92b88425b69646b16797656cc86f6be67dda73ce"
+    },
+    {
+      "path": ".antigravity/rules.md",
+      "sha256": "52418808bb70ea583f75ef1f9f5d89d7a690b34d53d968cb7386f13d63bc668f"
+    },
+    {
+      "path": "artifacts/phase0/commands_ran.md",
+      "sha256": "e281c574b10aaa03f7223271892c7fcd07411b84437d8699d6c0bddc20030f22"
+    },
+    {
+      "path": "artifacts/sot/sot_index.json",
+      "sha256": "a4956ae0f2cc793e8687d4559fb604c8d72c30aa6c18cc11c9d08025b6a9ea54"
+    },
+    {
+      "path": "artifacts/sot/sot_index.md",
+      "sha256": "f41a9871bf7116a702eefe1f233571c3aeb851257642e00db574d87607435f50"
+    },
+    {
+      "path": "docs/OPERATING_RULES.md",
+      "sha256": "68d6e07cd41bd37e70420c13f8d246f591ba6f9e3b89c618803d1f0ec5207c42"
+    },
+    {
+      "path": "docs/PHASE1_ENTRY_CHECKLIST.md",
+      "sha256": "42aaffd610977b72cc93a2b77e9e79b29032f7c36e415ee0f6c747c1e8d9e757"
+    },
+    {
+      "path": "docs/PHASES.md",
+      "sha256": "5c5664d2c0e1afd6184571f011b2019a158792c7652d9f666e52017b6ff0740a"
+    },
+    {
+      "path": "docs/QUALITY_GATES.md",
+      "sha256": "2c4e3125be78698a1bcac66907ba48e086ebcce077a76b584bef7edde3ee7572"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "9cdc1b2a41563c5aecc59fb369b4f79ae081a0a2be2d86f65e42f3877447c695"
+    },
+    {
+      "path": "docs/SECURITY_POLICY.md",
+      "sha256": "01499081c5a0bf82518ed972c1a8fefab2ed7a3f2427a4ae2d73ac75a1e77322"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "sha256": "b07b19f7e1ee1042aa7af277f3b4d04a4cc0f81e863bb13e829e2c510fb7a660"
+    },
+    {
+      "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "docs/oculus/DOC-02 — Statement of Work (SOW).md",
+      "sha256": "0afec1c341923a117cea550bc8197f030f5fb65fd8dfc1ac2222d882ff1067fa"
+    },
+    {
+      "path": "docs/oculus/DOC-03 — SSOT Structure & Lifecycle (Artifact Types, Statuses, Update Rules).md",
+      "sha256": "c63d5054a87c94c74d5511ea559a27a6e22a5944ac22a565c767ed26d5a861c2"
+    },
+    {
+      "path": "docs/oculus/DOC-04 — Product Requirements Document (PRD).md",
+      "sha256": "a3f8184a661f881af5c75d3328dee92d9f735ecadb6ac0d091295148de418569"
+    },
+    {
+      "path": "docs/oculus/DOC-05 — Requirements Catalog (Functional + Non-Functional, IDs, Budgets).md",
+      "sha256": "31beee26da8dee9d694cb6041dde6cd43b360c6f9db65b185b764ce4ff3bc50b"
+    },
+    {
+      "path": "docs/oculus/DOC-06 — Acceptance & Test Strategy.md",
+      "sha256": "bf3655fed25351517a7161da4a8f6707ff3ab8362783843ccf3c2f9d2b0bcb11"
+    },
+    {
+      "path": "docs/oculus/DOC-07 — Architecture Overview (System Decomposition & Contracts).md",
+      "sha256": "6a430482bf4ec96c356f7e2e69047ed716d22b711b66f2a9c4f97dbe484836c9"
+    },
+    {
+      "path": "docs/oculus/DOC-08 — Knowledge Graph Design (Schema, Storage, Queries, Blast Radius).md",
+      "sha256": "316acbd7d60ca1ea0f3de28ec92aa02b85edf5b3ceba1d77049b2789449c1695"
+    },
+    {
+      "path": "docs/oculus/DOC-09 — Temporal & Archaeology Subsystem (Provenance, “Why”, Memory).md",
+      "sha256": "fa649e207899aa33b9301048db0f40af581f2ec2f43f654a55f54dd3ed75399a"
+    },
+    {
+      "path": "docs/oculus/DOC-10 — Correctness & Verification Subsystem (Invariants, PBT, Formal Methods, Gatekeeper).md",
+      "sha256": "866ee907254b3d0a50ab7a7b0d3e4238f33bb28eb2356d51fd13a2c6d5cec326"
+    },
+    {
+      "path": "docs/oculus/DOC-11 — Data & Integrations (Connectors, Artifact Models, Offline Sync).md",
+      "sha256": "6107943404c8c7dcc2056f9684b16f77c77c8791f01f08caf50fdf1211ce916b"
+    },
+    {
+      "path": "docs/oculus/DOC-12 — Security, Privacy & Compliance (Local-First, No-Silent-Egress, Auditability).md",
+      "sha256": "ba475264eefe3c88a9039d15e42f7d2fb780f9dd49313735d6c620c0b838d807"
+    },
+    {
+      "path": "docs/oculus/DOC-13 — Delivery Plan & Roadmap (Milestones, Release Gates, Packaging).md",
+      "sha256": "51454e6b21e2bcbd9db63e159f71b9d954f96a6757f7ce383a9c9b082e3dc8bf"
+    },
+    {
+      "path": "docs/oculus/DOC-14 — Operating Model (Org, Workflow, Quality Gates).md",
+      "sha256": "434569ecafd6d91e5a26b2dfca3e24d0aa277144250535e2bfd4ff76d1e3c809"
+    },
+    {
+      "path": "docs/oculus/DOC-15 — Runbooks (Operational Procedures).md",
+      "sha256": "6d6c9af0159ef781b72f5b575481e93d5405f9effe9b7b629e6d4bb3251f3296"
+    },
+    {
+      "path": "docs/oculus/DOC-16 — Incident Playbooks (Security, Data Integrity, Reliability Incidents).md",
+      "sha256": "30903c374d696240f519a6599296be4952e01efecc0248a40538c1e8c313f102"
+    },
+    {
+      "path": "docs/oculus/DOC-17 — Change Control Playbook (CR／ADR／Schema／Policy Changes).md",
+      "sha256": "3caa0b37915caeed1c0cd8ed9a1fdae866acbdf44980cd3794f697444a85740c"
+    },
+    {
+      "path": "docs/oculus/DOC-18 — SSOT Index & Artifact Structure (Repo Layout, Templates, Lifecycle).md",
+      "sha256": "6093c200eeb066e8ae73e9a9e43ceb1c58149978d0135e7013c577511d9904bc"
+    },
+    {
+      "path": "docs/oculus/DOC-19 — Plugin & Extensibility Architecture (Capabilities, Isolation, Versioning).md",
+      "sha256": "8cd32d54236f97eb79c6c648cac02a46c5d93a4293b6ee9a60b119af75819ab3"
+    },
+    {
+      "path": "docs/oculus/DOC-20 — User Experience & Command Surface (CLI／TUI Spec, Report Contracts, UX Gates).md",
+      "sha256": "d47a351964dab09b254a04ee11ebc025c4bcb645f5b770c33695e1db0e01f851"
+    },
+    {
+      "path": "docs/prompts/bootstrap-engineer.md",
+      "sha256": "a9ac0a62a83bbd5c931c638a3608a46e36f599b0e22c704251bb5c0de03addb9"
+    },
+    {
+      "path": "docs/prompts/hyper-audit.md",
+      "sha256": "d82e5946fe40b37aa696c8c4a7ef1f1273a4af9a1d547fef530b51c78c101607"
+    },
+    {
+      "path": "ssot/README.md",
+      "sha256": "aa16c4f4d402dd54233c406e85838077c8c3dc90805fa42664c1f241c2a55608"
+    },
+    {
+      "path": "ssot/SSOT_INDEX.md",
+      "sha256": "39d589bd4a1d663d01d4b36d6484757d0843b6c0d11867f0b1c9f5c767000763"
+    },
+    {
+      "path": "ssot/architecture/ADR_INDEX.md",
+      "sha256": "14a32d448fe6bb9e52eca3f65203bd95c707f38ce7679679f56efc0a4aa22239"
+    },
+    {
+      "path": "ssot/change_control/CR_INDEX.md",
+      "sha256": "692c89535320bb9103ed12b84aaf1e3eb10d1a69962002c0a32c4b1ea4cd188e"
+    },
+    {
+      "path": "ssot/schemas/SCHEMA_REGISTRY.md",
+      "sha256": "3b85b6bc8232e9b4a6dcdda430724ede1450352b700087f42f6c042e7b4a18db"
+    },
+    {
+      "path": "ssot/tests/TEST_INDEX.md",
+      "sha256": "1056f1e02bb5d075793da38aae1f92e9e8f281303b6af9255dc25a0a131f84f6"
+    }
+  ],
+  "source": {
+    "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+    "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1.0",
+  "repo_root": "/test/simple_chain",
+  "nodes": [
+    {"id": "A", "type": "MODULE", "properties": {}},
+    {"id": "B", "type": "MODULE", "properties": {}},
+    {"id": "C", "type": "MODULE", "properties": {}}
+  ],
+  "edges": [
+    {"from": "A", "to": "B", "type": "IMPORTS"},
+    {"from": "B", "to": "C", "type": "IMPORTS"}
+  ]
+}

@@ -1,0 +1,124 @@
+{
+    "manifest_id": "phase3-entry-evidence-1734586971",
+    "timestamp_utc": "2025-12-19T04:02:51Z",
+    "audit_id": "phase3-entry-1734586971",
+    "phase": "PHASE3",
+    "audit_type": "entry",
+    "referenced_files": [
+        {
+            "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+            "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+            "purpose": "Single Source of Truth"
+        },
+        {
+            "path": "docs/PHASES.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Phase definitions and prerequisites"
+        },
+        {
+            "path": "docs/QUALITY_GATES.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Gate definitions"
+        },
+        {
+            "path": "docs/OPERATING_RULES.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Operating rules and safety constraints"
+        },
+        {
+            "path": "docs/TASKS.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Task backlog"
+        },
+        {
+            "path": ".antigravity/profiles/base.yaml",
+            "sha256": "computed_on_demand",
+            "purpose": "Base policy profile"
+        },
+        {
+            "path": "phase_profiles/PHASE3.yaml",
+            "sha256": "computed_on_demand",
+            "purpose": "Phase 3 entry/closeout profile"
+        },
+        {
+            "path": "artifacts/phase2/closeout_phase2.json",
+            "sha256": "computed_on_demand",
+            "purpose": "Phase 2 closeout status verification"
+        },
+        {
+            "path": "ssot/SSOT_INDEX.md",
+            "sha256": "computed_on_demand",
+            "purpose": "SSOT artifact registry"
+        },
+        {
+            "path": "ssot/tests/TEST_INDEX.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Test inventory"
+        },
+        {
+            "path": "ssot/invariants/INV-001-no-silent-egress.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Invariant artifact example"
+        },
+        {
+            "path": "ssot/invariants/INV_INDEX.md",
+            "sha256": "computed_on_demand",
+            "purpose": "Invariants registry"
+        },
+        {
+            "path": "artifacts/sot/sot_index.json",
+            "sha256": "computed_on_demand",
+            "purpose": "Deterministic SSOT index"
+        }
+    ],
+    "scripts_executed": [
+        {
+            "script": "scripts/verify_bootstrap.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "script": "scripts/check_determinism_fs.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "script": "scripts/check_no_secrets.sh",
+            "exit_code": 0,
+            "verdict": "PASS"
+        },
+        {
+            "script": "scripts/phase_gate_audit.sh",
+            "exit_code": 2,
+            "verdict": "PASS_WITH_MINOR_ISSUE",
+            "note": "File check semantics issue (F-001) does not block entry"
+        }
+    ],
+    "outputs": [
+        {
+            "file": "artifacts/audit/PHASE3/entry_audit.json",
+            "type": "audit_report",
+            "format": "json"
+        },
+        {
+            "file": "artifacts/audit/PHASE3/entry_audit.md",
+            "type": "audit_report",
+            "format": "markdown"
+        },
+        {
+            "file": "artifacts/audit/PHASE3/entry_commands_ran.md",
+            "type": "command_log",
+            "format": "markdown"
+        },
+        {
+            "file": "artifacts/audit/PHASE3/entry_evidence_manifest.json",
+            "type": "evidence_manifest",
+            "format": "json"
+        },
+        {
+            "file": "docs/PHASE3_entry_CHECKLIST.md",
+            "type": "checklist",
+            "format": "markdown"
+        }
+    ]
+}

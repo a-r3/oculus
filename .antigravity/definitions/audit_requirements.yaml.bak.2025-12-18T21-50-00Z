@@ -1,0 +1,229 @@
+# Audit Requirements
+
+## Overview
+
+Defines required audits, their outputs, and minimum evidence standards for the Oculus project.
+
+---
+
+## Required Audits
+
+### 1. Hyper-Audit (Comprehensive Governance Audit)
+
+**Frequency**: Per phase closeout, pre-release
+
+**Scope**:
+- SSOT completeness and consistency
+- Traceability (REQ/ADR/CR linkage)
+- Evidence bundle integrity
+- Schema registry accuracy
+- Gate coverage
+- Policy enforcement proof
+
+**Required Outputs**:
+- `AUDIT_REPORT.md` with:
+  - Executive summary
+  - Findings ledger (F-### entries)
+  - Gate verdict table
+  - Traceability matrix
+  - Recommendations
+- `audit_manifest.json` with:
+  - Audited artifact list + hashes
+  - Finding severity distribution
+  - Pass/fail verdict per gate
+  - Audit timestamp and auditor identity
+
+**Minimum Evidence**:
+- Checksums for all audited SSOT artifacts
+- Automated checks output (SSOT linter, traceability gate)
+- Manual review notes for non-automatable checks
+
+---
+
+### 2. Security Scan
+
+**Frequency**: Every PR (automated), release candidate
+
+**Scope**:
+- Secret scanning (preflight before egress)
+- Dependency vulnerability scanning
+- License compliance checks
+- No-egress validation
+- Egress audit log review
+
+**Required Outputs**:
+- `security_scan.json` with:
+  - Secret scan results (PASS/FAIL)
+  - Vulnerability list (CVE IDs, severity, remediation)
+  - License violations (if any)
+  - Egress validation results
+- SBOM (Software Bill of Materials) for releases
+
+**Minimum Evidence**:
+- Secret scanner version and rule set version
+- Vulnerability database version and timestamp
+- Network capture showing zero egress in default mode
+
+---
+
+### 3. Schema Validation
+
+**Frequency**: Every schema change, release candidate
+
+**Scope**:
+- KG schema versioning compliance
+- Report schema (blast radius, gate, verify) versioning
+- Config schema validation
+- Migration test execution
+
+**Required Outputs**:
+- `schema_validation.json` with:
+  - Schema version registry snapshot
+  - Validation results per schema
+  - Migration test results
+- Updated `SCHEMA_REGISTRY.md`
+
+**Minimum Evidence**:
+- Migration test logs (up/down migration success)
+- Snapshot comparison (before/after)
+- Backward compatibility proof
+
+---
+
+### 4. Determinism Validation
+
+**Frequency**: Every schema/output format change, nightly
+
+**Scope**:
+- Snapshot test suite execution
+- Output stability verification
+- Reproducible build validation
+- PBT seed reproducibility
+
+**Required Outputs**:
+- `determinism_report.json` with:
+  - Snapshot test pass/fail per output type
+  - Drift detection results
+  - Build reproducibility proof
+- Evidence bundle with seeds/configs
+
+**Minimum Evidence**:
+- Snapshot test results (exact match or approved drift)
+- Build artifact checksums (identical across runs)
+- PBT failure reproduction proof (if applicable)
+
+---
+
+### 5. Drift Check (SoT vs Implementation)
+
+**Frequency**: Weekly, pre-release
+
+**Scope**:
+- Documentation vs code alignment
+- Diagram authority compliance (if enabled)
+- Policy vs implementation gaps
+- SSOT index completeness
+
+**Required Outputs**:
+- `drift_report.md` with:
+  - Detected misalignments (with severity)
+  - Missing SSOT artifacts
+  - Orphaned implementation (code without REQ/ADR)
+  - Diagram violations (if applicable)
+
+**Minimum Evidence**:
+- SSOT artifact inventory snapshot
+- Code entity inventory snapshot
+- Diff report highlighting gaps
+
+---
+
+### 6. Traceability Audit
+
+**Frequency**: Per release
+
+**Scope**:
+- PR → SSOT → evidence linkage
+- REQ → test coverage
+- ADR → implementation verification
+- CR → migration evidence
+
+**Required Outputs**:
+- `traceability_matrix.csv` with columns:
+  - PR ID, SSOT Artifact ID, Evidence Path, Status
+- Coverage report:
+  - % of PRs with SSOT links
+  - % of REQs with tests
+  - % of ADRs with implementation proof
+
+**Minimum Evidence**:
+- Git history analysis (commit messages, PR descriptions)
+- SSOT artifact cross-reference extraction
+- Evidence bundle manifest analysis
+
+---
+
+### 7. Evidence Bundle Validation
+
+**Frequency**: After every verification run generating evidence
+
+**Scope**:
+- MANIFEST.json presence and completeness
+- Checksums correctness
+- Required metadata fields (repo commit, tool versions, config snapshot)
+- Evidence immutability (no retroactive changes)
+
+**Required Outputs**:
+- `evidence_validation.json` with:
+  - Bundle path
+  - Validation status (PASS/FAIL)
+  - Missing fields (if any)
+  - Checksum verification results
+
+**Minimum Evidence**:
+- MANIFEST.json content
+- Checksums file (CHECKSUMS.txt or checksums.json)
+- Tool version capture
+
+---
+
+## Audit Evidence Storage
+
+All audit outputs MUST be stored under:
+
+```
+/ssot/evidence/<YYYY-MM-DD>/<audit_type>/<run_id>/
+  ├── MANIFEST.json
+  ├── CHECKSUMS.txt
+  ├── <audit_report>.<format>
+  └── <supporting_artifacts>/
+```
+
+---
+
+## Audit Gating Policy
+
+| Audit Type | Blocks Merge | Blocks Release |
+|------------|--------------|----------------|
+| Hyper-Audit | Per phase | Yes (S0/S1 findings) |
+| Security Scan | Yes (secrets/critical CVEs) | Yes (S0/S1 findings) |
+| Schema Validation | Yes (breaking changes) | Yes (migration failures) |
+| Determinism Validation | No (warn only) | Yes (snapshot drift) |
+| Drift Check | No | Yes (critical gaps) |
+| Traceability Audit | No | Yes (< 95% coverage) |
+| Evidence Bundle Validation | Yes (invalid bundles) | Yes (missing evidence) |
+
+---
+
+## Auditor Requirements
+
+**Qualifications**:
+- Understanding of SSOT governance model
+- Familiarity with DoC++ documentation structure
+- Access to SoT artifacts and evidence bundles
+- Knowledge of project's gates and policies
+
+**Independence**:
+- Hyper-Audit should be performed by someone OTHER than the primary implementer where feasible
+- Security scan can be automated
+- Traceability audit automated with manual spot-checks

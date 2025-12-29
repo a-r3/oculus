@@ -1,0 +1,84 @@
+{
+    "artifacts": [
+        {
+            "artifact_type": "governance",
+            "path": ".antigravity/definitions/audit_requirements.yaml",
+            "sha256": "7a330491f852230ade57ede9903aed4aaf984116e83b73cedec61a7a6fadfbd0"
+        },
+        {
+            "artifact_type": "governance",
+            "path": ".antigravity/definitions/finding_taxonomy.yaml",
+            "sha256": "68894381852e40e645459cc2e7dc4c1fecb58df07a93b842e59ae1ffa3f2940e"
+        },
+        {
+            "artifact_type": "governance",
+            "path": ".antigravity/definitions/tool_allowlists.yaml",
+            "sha256": "2788fbb1d462bba4dc51ec08536ae7a7d5a2c4f6bb44e7410b26995bfd456ce1"
+        },
+        {
+            "artifact_type": "closeout",
+            "path": "artifacts/phase0/closeout_phase0.json",
+            "sha256": "7941c38aef8ec1025d1749b4d663fa7a05fff01665d84e4044075a32a899063f"
+        },
+        {
+            "artifact_type": "closeout",
+            "path": "artifacts/phase0/closeout_phase0.md",
+            "sha256": "d8f5538c4a5996aa2a6b8859e06d30a838a74813ab8789fcbb132d6368204a12"
+        },
+        {
+            "artifact_type": "evidence",
+            "path": "artifacts/phase0/evidence_manifest.json",
+            "sha256": "3b202e73752cf303bff8dc8564104d3293e29e2ad03fb41e660b33ea757dc098"
+        },
+        {
+            "artifact_type": "index",
+            "path": "artifacts/sot/sot_index.json",
+            "sha256": "a4956ae0f2cc793e8687d4559fb604c8d72c30aa6c18cc11c9d08025b6a9ea54"
+        },
+        {
+            "artifact_type": "index",
+            "path": "artifacts/sot/sot_index.md",
+            "sha256": "f41a9871bf7116a702eefe1f233571c3aeb851257642e00db574d87607435f50"
+        },
+        {
+            "artifact_type": "ssot_primary",
+            "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+            "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/README.md",
+            "sha256": "aa16c4f4d402dd54233c406e85838077c8c3dc90805fa42664c1f241c2a55608"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/SSOT_INDEX.md",
+            "sha256": "39d589bd4a1d663d01d4b36d6484757d0843b6c0d11867f0b1c9f5c767000763"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/architecture/ADR_INDEX.md",
+            "sha256": "14a32d448fe6bb9e52eca3f65203bd95c707f38ce7679679f56efc0a4aa22239"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/change_control/CR_INDEX.md",
+            "sha256": "692c89535320bb9103ed12b84aaf1e3eb10d1a69962002c0a32c4b1ea4cd188e"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/schemas/SCHEMA_REGISTRY.md",
+            "sha256": "3b85b6bc8232e9b4a6dcdda430724ede1450352b700087f42f6c042e7b4a18db"
+        },
+        {
+            "artifact_type": "index",
+            "path": "ssot/tests/TEST_INDEX.md",
+            "sha256": "1056f1e02bb5d075793da38aae1f92e9e8f281303b6af9255dc25a0a131f84f6"
+        }
+    ],
+    "audit_id": "phase1-entry-audit-001",
+    "computed_at_utc": "2025-12-18T22:21:28Z",
+    "evidence_type": "phase_entry_verification",
+    "manifest_version": "1.0",
+    "run_id": "phase1-entry-audit-20251218-222128"
+}

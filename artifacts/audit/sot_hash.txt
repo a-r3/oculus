@@ -1,0 +1,1 @@
+fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7  docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md

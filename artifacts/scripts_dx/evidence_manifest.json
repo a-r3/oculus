@@ -1,0 +1,48 @@
+{
+  "artifact_id": "scripts_dx_oc_wrapper",
+  "description": "Evidence for scripts/oc wrapper command implementation",
+  "files": [
+    {
+      "path": "artifacts/scripts_dx/commands_to_run.md",
+      "sha256": "25ac3a6ac2674fce3e378b03b12abcdbdec717b0c73ab8b619c0b20bba5660bb"
+    },
+    {
+      "path": "phase_profiles/PHASE1.yaml",
+      "sha256": "fbd3ed011c0893e9010b191668ac428efbd1f2a16a4e9d5e6db56e72b1fd7373"
+    },
+    {
+      "path": "phase_profiles/README.md",
+      "sha256": "a309192e301531c0b5c9c3ed8b2dc2c9b3a42ba0999029af77706587d978252c"
+    },
+    {
+      "path": "phase_profiles/base.yaml",
+      "sha256": "3e26ad8848e9f9c7e068a3db5f41c21d54279352b4cb3d71ea5eac2c11535bed"
+    },
+    {
+      "path": "scripts/lib/common.sh",
+      "sha256": "2e270a7269deb347400ca87b6ddbfd5ad50d912998afbb73e7a57a0194c9fd02"
+    },
+    {
+      "path": "scripts/oc",
+      "sha256": "9d2d37dd8cbf6e86e33ff8b3ab0c9a4e14d834be98e8bb5e32319aaf09c50c2f"
+    },
+    {
+      "path": "scripts/phase_closeout.sh",
+      "sha256": "61b0f67d2fb7c940f33601d9668bcbde4a45835abb4935da98d9c32c751a2681"
+    },
+    {
+      "path": "scripts/phase_entry.sh",
+      "sha256": "9043c38406bdf3ea45a9eee563dd3d13645d4fdd6bf4d4f63870c7b982a02f94"
+    },
+    {
+      "path": "scripts/phase_gate_audit.sh",
+      "sha256": "b1fcfa9dc5a4842b852693afd9f4c322534f55d5817df642bb2081261b705f98"
+    },
+    {
+      "path": "scripts/preflight.sh",
+      "sha256": "3598d544541b622647bf84d679b7c6ffd8effb34d83f61eded91436436c7fb32"
+    }
+  ],
+  "run_id": "scripts_dx_20251219_004439",
+  "timestamp_utc": "2025-12-19T00:44:39Z"
+}

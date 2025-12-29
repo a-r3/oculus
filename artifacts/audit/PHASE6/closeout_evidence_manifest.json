@@ -1,0 +1,30 @@
+{
+  "artifact_id": "gateaudit_20251229_151314",
+  "files": [
+    {
+      "path": "./docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "./scripts/phase_gate_audit.sh",
+      "sha256": "ca25ff79362f5bc8fc88e2aa0cbbbe7ea176d16bfc004f15fea49222d887747d"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/PHASE6.yaml",
+      "sha256": "79e463c6d1949a37dc364c3b2a3e6d6216c75d36b8b2672b4ea355b34e1f0a17"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/base.yaml",
+      "sha256": "3e26ad8848e9f9c7e068a3db5f41c21d54279352b4cb3d71ea5eac2c11535bed"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/ssot/schemas/SCHEMA_REGISTRY.md",
+      "sha256": "1c064816db7661517d8f0273bb5c4fbe9e49f396e19ce2a849bf33b65fd6f9ae"
+    }
+  ],
+  "mode": "closeout",
+  "phase": "PHASE6",
+  "run_id": "gateaudit_20251229_151314",
+  "timestamp_utc": "2025-12-29T15:13:14Z",
+  "trace_id": "3f448ae482ee2124"
+}

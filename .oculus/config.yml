@@ -1,0 +1,21 @@
+# Oculus Configuration
+# Version: 0.1.0
+
+workspace:
+  root: .
+  
+indexer:
+  language: go
+  include: ["**/*.go"]
+  exclude: 
+    - "vendor/"
+    - "node_modules/"
+    - ".git/"
+  
+output:
+  kg_path: "artifacts/kg/kg.json"
+  deterministic: true
+  
+gates:
+  enabled: true
+  fail_on_block: true

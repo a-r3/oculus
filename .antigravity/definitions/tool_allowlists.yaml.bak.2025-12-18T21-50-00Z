@@ -1,0 +1,148 @@
+# Tool Allowlists
+
+## Overview
+
+This defines the sandbox tool allowlist model for Oculus. The default policy is **DENY ALL** unless explicitly allowed.
+
+## Allowlist Categories
+
+### Safe Read-Only Commands
+
+```yaml
+safe_readonly:
+  - cat
+  - ls
+  - pwd
+  - echo
+  - grep
+  - find
+  - head
+  - tail
+  - wc
+  - diff
+  - tree
+  - file
+  - stat
+```
+
+### Version Control (Git - Local Only)
+
+```yaml
+git_local:
+  - git log
+  - git show
+  - git diff
+  - git status
+  - git branch
+  - git rev-parse
+  - git ls-files
+  # BLOCKED: git push, git pull, git fetch (network egress)
+```
+
+### Language Tools (Read-Only Analysis)
+
+```yaml
+language_tools:
+  # Go
+  - go list
+  - go doc
+  - go vet
+  # Python
+  - python -c
+  - python -m ast
+  # JavaScript/Node
+  - node --print
+  - npm list
+  # General
+  - jq
+  - yq
+```
+
+### Build/Test (Sandboxed)
+
+```yaml
+build_test:
+  # Only allowed in sandboxed environment
+  # No network access permitted during build/test
+  - go build
+  - go test
+  - npm run
+  - pytest
+  - cargo build
+  - cargo test
+```
+
+## Default Deny Rules
+
+The following are **EXPLICITLY BLOCKED** by default:
+
+```yaml
+blocked:
+  network:
+    - curl
+    - wget
+    - nc
+    - telnet
+    - ssh
+    - scp
+    - rsync
+    - git push
+    - git pull
+    - git fetch
+    - npm install (unless sandboxed)
+    - pip install (unless sandboxed)
+  
+  destructive:
+    - rm
+    - mv
+    - dd
+    - shred
+    - mkfs
+  
+  privilege_escalation:
+    - sudo
+    - su
+    - chmod +s
+  
+  execution:
+    - eval
+    - exec
+    - source (untrusted)
+```
+
+## Profile Overrides
+
+Profiles can extend the allowlist for specific use cases:
+
+### Example: `dev-profile.yaml`
+
+```yaml
+extends: base
+additional_allowed:
+  - go mod download  # Allow dependency fetching in dev
+  - npm install      # Allow package installation
+network_allowlist:
+  - pkg.go.dev
+  - registry.npmjs.org
+```
+
+### Example: `ci-profile.yaml`
+
+```yaml
+extends: base
+additional_allowed:
+  - go build
+  - go test -race
+  - docker build  # CI only
+sandbox_required: true
+network_allowlist:
+  - docker.io
+  - ghcr.io
+```
+
+## Enforcement
+
+- **Default**: Only `safe_readonly` and `git_local` allowed
+- **Sandbox Mode**: `build_test` + `language_tools` allowed with network disabled
+- **Profile Mode**: User must explicitly enable profile; logged to audit trail
+- **Network Egress**: ALWAYS requires explicit allowlist + audit logging

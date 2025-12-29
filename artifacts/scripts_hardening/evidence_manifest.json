@@ -1,0 +1,171 @@
+{
+    "files": [
+        {
+            "path": ".antigravity/definitions/audit_requirements.yaml",
+            "sha256": "7a330491f852230ade57ede9903aed4aaf984116e83b73cedec61a7a6fadfbd0"
+        },
+        {
+            "path": ".antigravity/definitions/finding_taxonomy.yaml",
+            "sha256": "68894381852e40e645459cc2e7dc4c1fecb58df07a93b842e59ae1ffa3f2940e"
+        },
+        {
+            "path": ".antigravity/definitions/secret_patterns.txt",
+            "sha256": "ba63a3ccc67841e57a436fb6eac3059a9d5e4bec69a48a6369e01cd68b6d7a3d"
+        },
+        {
+            "path": ".antigravity/definitions/tool_allowlists.yaml",
+            "sha256": "86ece4d43290a8a231d1c969957ef1e4b58d85cc2769ae97553702dd5df7be0c"
+        },
+        {
+            "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+            "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+        },
+        {
+            "path": "scripts/README.md",
+            "sha256": "381cdcd06206d9cdfb5f90fef20e0456dd0e1b04ff8fc167d4fe49524786d11f"
+        },
+        {
+            "path": "scripts/canon_json.sh",
+            "sha256": "d73f5c2cf855454330b00e682369b2fde82e65b507b806db2bd12166756bf861"
+        },
+        {
+            "path": "scripts/check_determinism_fs.sh",
+            "sha256": "09c112dad623ab1318681a0110db777aeb8a7374996867a7f67047147d6ef075"
+        },
+        {
+            "path": "scripts/check_no_secrets.sh",
+            "sha256": "8673998d7befc472c3ce97aa53df9c4b9155cd20632f89a987ca709e01ae55b6"
+        },
+        {
+            "path": "scripts/closeout_all.sh",
+            "sha256": "2ac6a6bb3dea826191aa7b631e218cc7b9dcfe73a8f9d149e10bcd86fc6cb9d9"
+        },
+        {
+            "path": "scripts/ensure_tools.sh",
+            "sha256": "bf8374b9192ce47cd8e4a55fa105939d84caa0f4c9b78e5b1a4e3b0b932eedd9"
+        },
+        {
+            "path": "scripts/entry_all.sh",
+            "sha256": "49cc075ef2b0c1e628324e1f78f7b6b3fcc0c421a16642986924da420e43d7cd"
+        },
+        {
+            "path": "scripts/gen_evidence_manifest.py",
+            "sha256": "ee8bdaf4b50e5e2a0afc1e0c3785ebfbb836a165dd6392dd35a350c4927e9e2d"
+        },
+        {
+            "path": "scripts/gen_lib.sh",
+            "sha256": "601fd435ec7c68563fed93181baad9bdaeff04aa1321f654e902c3123315f83c"
+        },
+        {
+            "path": "scripts/gov_inventory.sh",
+            "sha256": "f94f0a157a9b9f1c42ecb57d1e771ba0a7746e93cf1ac08253ce5cf66bb82bab"
+        },
+        {
+            "path": "scripts/init_git_safe.sh",
+            "sha256": "90d083ccab48997d148069d984637cee47c27a2268539b4749fb3b2a08152ff0"
+        },
+        {
+            "path": "scripts/init_ssot_templates.sh",
+            "sha256": "a6e1f116a525d942f83fede83a0250ea8513f25df747aa56d7401cdd8c031784"
+        },
+        {
+            "path": "scripts/install_githooks.sh",
+            "sha256": "977082a2c4193f03fe1cf12740cbf9468cdda05e1f0f961847fa676c66355883"
+        },
+        {
+            "path": "scripts/lib.sh",
+            "sha256": "02ed715b10cb22c9072cb859314101f3a84f307a7bbcbc7993c87528867d1898"
+        },
+        {
+            "path": "scripts/new_adr.sh",
+            "sha256": "d316c93e6f68aca404f556643837fedcf364ead0d32c921799c8308fb9dc7e43"
+        },
+        {
+            "path": "scripts/new_cr.sh",
+            "sha256": "26f834bea340e44466089cd8f130285746e631b4720c600f3a70dbf5ec64b414"
+        },
+        {
+            "path": "scripts/new_ctx.sh",
+            "sha256": "22c8ed86c846e95848922b4176b11549e05c9f538f42dd6987a30ab0437cfc5b"
+        },
+        {
+            "path": "scripts/new_invariant.sh",
+            "sha256": "0d7f84167ef946dab541249342dc3cb04a60b17a63e10d81f07734dfdf6f1718"
+        },
+        {
+            "path": "scripts/new_oq.sh",
+            "sha256": "36446e5ce91626b8e9327a10cfdbf001d0b7dbf0f6286fb2e6f4fd59b2e81e58"
+        },
+        {
+            "path": "scripts/new_risk.sh",
+            "sha256": "94c8872839f996633f5c1b0cc7b1aef4bfa5c77674787e0c763099fe6464b55d"
+        },
+        {
+            "path": "scripts/new_runbook.sh",
+            "sha256": "99da71b696f062fb4b9bfa1e277b3a84d41f509311a595a0a90a35fc1a224bf5"
+        },
+        {
+            "path": "scripts/new_schema.sh",
+            "sha256": "6676844c486ea80de74226aab04bccfb731d1fca0ea2e97de90b0ace633f6e06"
+        },
+        {
+            "path": "scripts/new_spec.sh",
+            "sha256": "ec05318b48c722c2d3347ac34e44966f6ce55aa945271b92c0ea004babb1030c"
+        },
+        {
+            "path": "scripts/new_task.sh",
+            "sha256": "a5821158443e414399ba4cea26b284fc16c0997464427aeb207866da11622fe8"
+        },
+        {
+            "path": "scripts/new_testcase.sh",
+            "sha256": "dac0403761d448926547124453595a618f1fb8060c6990acf16995f609bcbde4"
+        },
+        {
+            "path": "scripts/phase_closeout.sh",
+            "sha256": "c24818e9b19793d13a7ddf53e1206bc25477a9dce71c6ff8358db02dfbf46a74"
+        },
+        {
+            "path": "scripts/phase_entry.sh",
+            "sha256": "818cd6562446bdcd30e96b7f7d3d5c882772b85219922f641d12c0154a873f68"
+        },
+        {
+            "path": "scripts/phase_gate_audit.sh",
+            "sha256": "5acdbff9f2df9b93be94cec43b74e29000ae73db0e141561d92f64dd74eedb0f"
+        },
+        {
+            "path": "scripts/preflight.sh",
+            "sha256": "6af11501e38845e63a29be4a4a54f078e54ed268375a0d61cf9c952e92406023"
+        },
+        {
+            "path": "scripts/proofpack_bootstrap.sh",
+            "sha256": "6a9554f8b6a8f938ab3ddbd7abd50c25afc813d62032efc208fabdc8e417d1dd"
+        },
+        {
+            "path": "scripts/proofpack_phase1_entry.sh",
+            "sha256": "7d4518180a10396d0e002e7cf783b4feb645c5ee9d5aed903df9e010220c9ae7"
+        },
+        {
+            "path": "scripts/verify_bootstrap.sh",
+            "sha256": "6d51984db13cb3b51db706348550a4bcd4ad0bfb2b31804b053877f6f2df7cba"
+        },
+        {
+            "path": "scripts/verify_json.sh",
+            "sha256": "8abdb72a40bd409f66427733937796e684c9b0d6b11ca00147759cec15d36cda"
+        },
+        {
+            "path": "scripts/verify_md.sh",
+            "sha256": "d688bf779297d24b4c4d1dd1c3dc8ca9b49a75f05e28d9c8fabf237b5343a2a4"
+        },
+        {
+            "path": "scripts/verify_phase1_entry.sh",
+            "sha256": "3b6bcf57dba89b914b818eca46e4e252fe6d98d1537295ff8d73db90f7cec363"
+        },
+        {
+            "path": "scripts/verify_yaml.sh",
+            "sha256": "a5c3524e1aaae0ac2e307d386dc315903d40d74a8da2ad747df4dcbee8aa705e"
+        }
+    ],
+    "generated_utc": "2025-12-19T00:10:45Z",
+    "run_id": "scripts_hardening_20251219_001045",
+    "trace_id": "c7defad36a38a346"
+}

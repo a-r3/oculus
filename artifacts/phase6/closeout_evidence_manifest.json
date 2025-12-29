@@ -1,0 +1,54 @@
+{
+  "artifact_id": "phase6_closeout_20251229_151315",
+  "files": [
+    {
+      "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "./scripts/preflight.sh",
+      "sha256": "tbd_runtime"
+    },
+    {
+      "path": "./scripts/phase_gate_audit.sh",
+      "sha256": "ca25ff79362f5bc8fc88e2aa0cbbbe7ea176d16bfc004f15fea49222d887747d"
+    },
+    {
+      "path": "./scripts/phase_closeout.sh",
+      "sha256": "tbd_runtime"
+    },
+    {
+      "path": "./phase_profiles/PHASE6.yaml",
+      "sha256": "79e463c6d1949a37dc364c3b2a3e6d6216c75d36b8b2672b4ea355b34e1f0a17"
+    },
+    {
+      "path": "./scripts/package.sh",
+      "sha256": "tbd_deliverable"
+    },
+    {
+      "path": "./scripts/generate_sbom.sh",
+      "sha256": "tbd_deliverable"
+    },
+    {
+      "path": "./scripts/vuln_scan.sh",
+      "sha256": "tbd_deliverable"
+    },
+    {
+      "path": "./ssot/ops/MIGRATION_GUIDE.md",
+      "sha256": "tbd_deliverable"
+    },
+    {
+      "path": "./ssot/runbooks/RB-001-release-process.md",
+      "sha256": "tbd_deliverable"
+    },
+    {
+      "path": "./docs/RELEASE_CHECKLIST.md",
+      "sha256": "tbd_deliverable"
+    }
+  ],
+  "mode": "closeout",
+  "phase": "PHASE6",
+  "run_id": "phase6_closeout_20251229_151315",
+  "timestamp_utc": "2025-12-29T15:13:15Z",
+  "trace_id": "closeout_phase6_8ac9f2b1"
+}

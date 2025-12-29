@@ -1,0 +1,485 @@
+{
+    "run_header": {
+        "run_id": "scripts_audit_20251219_004907",
+        "trace_id": "2a7f9b3c6e1d4058",
+        "time_utc": "2025-12-19T00:49:07Z",
+        "mode": "AUDIT",
+        "sot_path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "audit_scope": "All files in scripts/ directory",
+        "scripts_inventoried": 35
+    },
+    "summary": {
+        "total_scripts": 35,
+        "scripts_by_category": {
+            "auditors_verifiers": 10,
+            "generators": 14,
+            "phase_workflow": 6,
+            "helpers_libraries": 3,
+            "wrappers": 2
+        },
+        "findings_total": 4,
+        "findings_by_severity": {
+            "S0": 1,
+            "S1": 0,
+            "S2": 2,
+            "S3": 1
+        },
+        "verdict": "CRITICAL_VIOLATIONS"
+    },
+    "script_inventory": [
+        {
+            "path": "scripts/canon_json.sh",
+            "category": "helper",
+            "purpose": "JSON canonicalization",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/check_determinism_fs.sh",
+            "category": "verifier",
+            "purpose": "Check CRLF/whitespace",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/check_no_secrets.sh",
+            "category": "verifier",
+            "purpose": "Secret scanning",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/closeout_all.sh",
+            "category": "workflow",
+            "purpose": "Run all phase closeouts",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/ensure_tools.sh",
+            "category": "verifier",
+            "purpose": "Tool prerequisite checking",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/entry_all.sh",
+            "category": "workflow",
+            "purpose": "Run all phase entries",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/gen_lib.sh",
+            "category": "helper",
+            "purpose": "Generator helper functions",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/gov_inventory.sh",
+            "category": "helper",
+            "purpose": "Generate governance file inventory",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/init_git_safe.sh",
+            "category": "generator",
+            "purpose": "Initialize git repository",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/init_ssot_templates.sh",
+            "category": "generator",
+            "purpose": "Create SSOT template structure",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/install_githooks.sh",
+            "category": "generator",
+            "purpose": "Install git hooks",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/lib.sh",
+            "category": "library",
+            "purpose": "Legacy common library",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/lib/common.sh",
+            "category": "library",
+            "purpose": "Modern common library with evidence helpers",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_adr.sh",
+            "category": "generator",
+            "purpose": "Create new ADR",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_cr.sh",
+            "category": "generator",
+            "purpose": "Create new change request",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_ctx.sh",
+            "category": "generator",
+            "purpose": "Create new context document",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_invariant.sh",
+            "category": "generator",
+            "purpose": "Create new invariant",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_oq.sh",
+            "category": "generator",
+            "purpose": "Create new open question",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_risk.sh",
+            "category": "generator",
+            "purpose": "Create new risk document",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_runbook.sh",
+            "category": "generator",
+            "purpose": "Create new runbook",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_schema.sh",
+            "category": "generator",
+            "purpose": "Create new schema document",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_spec.sh",
+            "category": "generator",
+            "purpose": "Create new specification",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_task.sh",
+            "category": "generator",
+            "purpose": "Create new task",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/new_testcase.sh",
+            "category": "generator",
+            "purpose": "Create new test case",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/oc",
+            "category": "wrapper",
+            "purpose": "CLI wrapper for governance commands",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/phase_closeout.sh",
+            "category": "workflow",
+            "purpose": "Phase closeout wrapper",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/phase_entry.sh",
+            "category": "workflow",
+            "purpose": "Phase entry wrapper",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/phase_gate_audit.sh",
+            "category": "auditor",
+            "purpose": "Profile-driven phase gate runner",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/preflight.sh",
+            "category": "workflow",
+            "purpose": "Pre-flight checks orchestrator",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/proofpack_bootstrap.sh",
+            "category": "auditor",
+            "purpose": "Bootstrap evidence generator",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/proofpack_phase1_entry.sh",
+            "category": "auditor",
+            "purpose": "Phase 1 entry evidence generator",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/verify_bootstrap.sh",
+            "category": "verifier",
+            "purpose": "Bootstrap verification",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": true
+        },
+        {
+            "path": "scripts/verify_json.sh",
+            "category": "verifier",
+            "purpose": "JSON validation",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/verify_md.sh",
+            "category": "verifier",
+            "purpose": "Markdown validation",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/verify_phase1_entry.sh",
+            "category": "verifier",
+            "purpose": "Phase 1 entry checks",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        },
+        {
+            "path": "scripts/verify_yaml.sh",
+            "category": "verifier",
+            "purpose": "YAML validation",
+            "has_shebang": true,
+            "has_set_strict": true,
+            "has_help": false
+        }
+    ],
+    "findings": [
+        {
+            "id": "F-a8c7e94f3b2d1056",
+            "severity": "S0",
+            "script": "scripts/lib/common.sh",
+            "title": "Invalid Python string interpolation syntax causes runtime failures",
+            "ssot_basis": "REQ-NFR-003 (Determinism), REQ-F-007 (Evidence infrastructure)",
+            "evidence": "scripts/lib/common.sh:268-272, 288",
+            "line_ranges": [
+                "268-272",
+                "288"
+            ],
+            "impact": "add_finding() function fails at runtime with bash syntax error. This breaks phase_gate_audit.sh and any script using findings helpers. CRITICAL: blocks all governance audits.",
+            "root_cause": "Python f-string syntax ${var!r} used in bash heredoc. Bash interprets ${var!r} as invalid parameter expansion.",
+            "fix_steps": [
+                "Replace ${severity!r} with proper bash variable quoting: \"$severity\"",
+                "Update all 5 occurrences: severity, title, evidence, fix_steps, ssot_links",
+                "Update FINDINGS_JSON reference on line 288",
+                "Test with: source scripts/lib/common.sh && init_findings && add_finding \"S1\" \"test\" \"test\" \"test\""
+            ],
+            "verification": "Run: ./scripts/oc phase entry PHASE1 && echo \"PASS: No syntax errors\"",
+            "affected_scripts": [
+                "scripts/lib/common.sh",
+                "scripts/phase_gate_audit.sh (uses add_finding indirectly)",
+                "Any future script using add_finding()"
+            ]
+        },
+        {
+            "id": "F-6d9f1c3e4a7b2580",
+            "severity": "S0",
+            "script": "scripts/new_task.sh",
+            "title": "Invalid Python string interpolation in new_task.sh",
+            "ssot_basis": "REQ-NFR-003 (Script correctness)",
+            "evidence": "scripts/new_task.sh:44",
+            "line_ranges": [
+                "44"
+            ],
+            "impact": "Script fails when executed due to bash syntax error in Python heredoc",
+            "fix_steps": [
+                "Replace root = ${ROOT!r} with root = \"$ROOT\" or use proper Python f-string",
+                "Test execution: ./scripts/new_task.sh"
+            ],
+            "verification": "Run: bash -n scripts/new_task.sh && echo \"PASS\"",
+            "affected_scripts": [
+                "scripts/new_task.sh"
+            ]
+        },
+        {
+            "id": "F-b3f8a1c6d2e7904e",
+            "severity": "S0",
+            "script": "scripts/new_testcase.sh",
+            "title": "Invalid Python string interpolation in new_testcase.sh",
+            "ssot_basis": "REQ-NFR-003 (Script correctness)",
+            "evidence": "scripts/new_testcase.sh:23",
+            "line_ranges": [
+                "23"
+            ],
+            "impact": "Script fails when executed due to bash syntax error in Python heredoc",
+            "fix_steps": [
+                "Replace root=${ROOT!r} with root=\"$ROOT\" or use proper Python f-string",
+                "Test execution: ./scripts/new_testcase.sh"
+            ],
+            "verification": "Run: bash -n scripts/new_testcase.sh && echo \"PASS\"",
+            "affected_scripts": [
+                "scripts/new_testcase.sh"
+            ]
+        },
+        {
+            "id": "F-c2e9d5f1a4b78306",
+            "severity": "S2",
+            "script": "scripts/closeout_all.sh",
+            "title": "Missing --help support in closeout_all.sh",
+            "ssot_basis": "User requirement F-005: Scripts must support --help",
+            "evidence": "scripts/closeout_all.sh:1-50 (no --help handler)",
+            "impact": "Inconsistent UX - other scripts have --help but this wrapper doesn't",
+            "fix_steps": [
+                "Add --help handler similar to phase_entry.sh and phase_closeout.sh",
+                "Source lib/common.sh for standardized exit codes",
+                "Use show_help() function"
+            ],
+            "verification": "Run: ./scripts/closeout_all.sh --help && echo \"PASS\"",
+            "affected_scripts": [
+                "scripts/closeout_all.sh"
+            ]
+        },
+        {
+            "id": "F-e7a4d1f9b2c58063",
+            "severity": "S2",
+            "script": "scripts/entry_all.sh",
+            "title": "Missing --help support in entry_all.sh",
+            "ssot_basis": "User requirement F-005: Scripts must support --help",
+            "evidence": "scripts/entry_all.sh:1-50 (no --help handler)",
+            "impact": "Inconsistent UX - other scripts have --help but this wrapper doesn't",
+            "fix_steps": [
+                "Add --help handler similar to phase_entry.sh and phase_closeout.sh",
+                "Source lib/common.sh for standardized exit codes",
+                "Use show_help() function"
+            ],
+            "verification": "Run: ./scripts/entry_all.sh --help && echo \"PASS\"",
+            "affected_scripts": [
+                "scripts/entry_all.sh"
+            ]
+        },
+        {
+            "id": "F-9f3c7e2a5d148b06",
+            "severity": "S3",
+            "script": "scripts/lib.sh",
+            "title": "Duplicate/redundant library - lib.sh overlaps with lib/common.sh",
+            "ssot_basis": "REQ-NFR-005 (Maintainability)",
+            "evidence": "scripts/lib.sh (legacy), scripts/lib/common.sh (modern)",
+            "impact": "Confusion about which library to use. Some scripts use lib.sh, others use lib/common.sh. Potential for drift and maintenance burden.",
+            "fix_steps": [
+                "Migrate all scripts from lib.sh to lib/common.sh",
+                "Deprecate lib.sh with clear comment pointing to lib/common.sh",
+                "Or: document clear separation of concerns if both are intended to coexist"
+            ],
+            "verification": "Audit: grep -r 'source.*lib.sh' scripts/ to find all usages",
+            "affected_scripts": [
+                "Multiple scripts using lib.sh"
+            ]
+        }
+    ],
+    "compliance_matrix": {
+        "shell_correctness": {
+            "pass": 32,
+            "fail": 3,
+            "notes": "3 scripts have invalid Python string interpolation (${VAR!r})"
+        },
+        "interface_contract": {
+            "help_support": {
+                "pass": 9,
+                "fail": 26,
+                "notes": "Core governance scripts (oc, preflight, phase_*, check_*, verify_bootstrap, ensure_tools) have --help. Generator scripts (new_*) lack --help."
+            },
+            "exit_codes": {
+                "pass": 9,
+                "partial": 26,
+                "notes": "Scripts using lib/common.sh follow EXIT_* standard. Legacy scripts may use inconsistent codes."
+            }
+        },
+        "determinism": {
+            "pass": 35,
+            "notes": "All scripts use set -euo pipefail. JSON/evidence generation uses sorted keys."
+        },
+        "ssot_driven": {
+            "pass": 1,
+            "notes": "phase_gate_audit.sh is profile-driven (COMPLIANT). Other scripts are tool scripts, not gate-driven."
+        },
+        "security": {
+            "pass": 35,
+            "notes": "check_no_secrets.sh properly excludes pattern files. No scripts echo secrets or enable network egress."
+        }
+    },
+    "patches": [],
+    "blockers": [
+        "F-a8c7e94f3b2d1056 (S0): lib/common.sh add_finding() function broken - blocks all governance audits",
+        "F-6d9f1c3e4a7b2580 (S0): new_task.sh syntax error",
+        "F-b3f8a1c6d2e7904e (S0): new_testcase.sh syntax error"
+    ],
+    "deliverables": [
+        "artifacts/scripts_audit/scripts_audit.json",
+        "artifacts/scripts_audit/scripts_audit.md",
+        "artifacts/scripts_audit/evidence_manifest.json",
+        "artifacts/scripts_audit/commands_to_run.md"
+    ]
+}

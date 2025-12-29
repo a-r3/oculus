@@ -1,0 +1,64 @@
+version: 1
+phase_id: PHASE1
+description: "Phase 1 entry requires Phase 0 PASS and Phase 1 entry audit artifacts (if you run entry audit flow)."
+
+modes:
+  entry:
+    required_files:
+      # Phase 0 must still be valid:
+      - artifacts/sot/sot_index.json
+      - .antigravity/rules.md
+      # Phase 1 entry-audit artifacts (if you generate them):
+      - artifacts/audit/phase1_entry_audit.md
+      - artifacts/audit/phase1_entry_audit.json
+      - artifacts/audit/phase1_entry_evidence_manifest.json
+      - docs/PHASE1_ENTRY_CHECKLIST.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-PHASE0-BOOTSTRAP-STILL-PASS
+        type: cmd
+        cmd: ./scripts/verify_bootstrap.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "BOOTSTRAP_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+        evidence_paths:
+          - "artifacts/phase0/bootstrap_report.md"
+          - "artifacts/sot/sot_index.json"
+
+      - id: G-PHASE1-ENTRY-VERIFY
+        type: cmd
+        cmd: ./scripts/verify_phase1_entry.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "PHASE1_ENTRY_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+        evidence_paths:
+          - "artifacts/audit/phase1_entry_audit.md"
+          - "artifacts/audit/phase1_entry_evidence_manifest.json"
+
+  closeout:
+    required_files:
+      # Closeout audit artifacts for Phase 1 (to be produced when you close Phase 1):
+      - artifacts/audit/PHASE1/closeout_audit.md
+      - artifacts/audit/PHASE1/closeout_audit.json
+      - artifacts/audit/PHASE1/closeout_evidence_manifest.json
+      - docs/PHASE1_closeout_CHECKLIST.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+      - id: G-YAML-PARSE
+        type: yaml_parse
+        files:
+          - .antigravity/definitions/tool_allowlists.yaml
+          - .antigravity/definitions/finding_taxonomy.yaml
+          - .antigravity/definitions/audit_requirements.yaml
+        severity_on_fail: S1
+      - id: G-CLOSEOUT-JSON-PARSE
+        type: json_parse
+        files:
+          - artifacts/audit/PHASE1/closeout_audit.json
+          - artifacts/audit/PHASE1/closeout_evidence_manifest.json
+        severity_on_fail: S1

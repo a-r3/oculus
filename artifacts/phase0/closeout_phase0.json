@@ -1,0 +1,52 @@
+{
+    "closeout_id": "PHASE-0-CLOSEOUT",
+    "manifest_created_utc": "2025-12-18T21:50:37Z",
+    "phase": "PHASE-0",
+    "run_id": "phase0-closeout-001",
+    "source": {
+        "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sha256": "fa1653f8d7c016841557 1e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    "verdict": {
+        "deliverables_count": {
+            "directories_created": 23,
+            "files_created": 20,
+            "total": 43
+        },
+        "findings": [
+            {
+                "description": "Arrays in sot_index.json use jq default pretty-print rather than stable array sorting. Hash of file (84d8a16d...) differs from canonical sorted hash (417387f1...).",
+                "evidence": "See artifacts/phase0/commands_ran.md: jq -S output differs from file",
+                "finding_id": "F-001",
+                "fix": "Phase 1: Implement stable array sorting in code generation OR accept jq default as sufficient for Phase 0 (non-blocking).",
+                "impact": "Minor: top-level keys ARE sorted; array order is deterministic but not canonical per jq -S",
+                "severity": "S3",
+                "status": "ACCEPTED_RISK",
+                "title": "Arrays not canonically sorted in sot_index.json"
+            }
+        ],
+        "gates": [
+            {
+                "evidence": "SHA256: fa1653f8... matches expected",
+                "gate_id": "G-SSOT-READABLE",
+                "verdict": "PASS"
+            },
+            {
+                "evidence": "Top-level JSON keys sorted; arrays use stable order (jq default)",
+                "gate_id": "G-DETERMINISM-PARTIAL",
+                "verdict": "PASS"
+            },
+            {
+                "evidence": "File list verified: 0 runtime code files, 0 Go/Python/Rust/JS files",
+                "gate_id": "G-NO-IMPLEMENTATION",
+                "verdict": "PASS"
+            },
+            {
+                "evidence": "20 files + 23 directories verified via find commands",
+                "gate_id": "G-DELIVERABLES-COMPLETE",
+                "verdict": "PASS"
+            }
+        ],
+        "overall": "PASS"
+    }
+}

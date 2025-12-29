@@ -1,0 +1,17 @@
+=== Phase 1 Evidence Manifest (SHA256) ===
+Generated: 2025-12-19T02:35:47Z
+
+Binary:
+b47f173d6d113bf5ee7233c0792e709fc6dfd417d4b16cbe1db67d1dc65d00d2  bin/oculus
+
+Source files:
+833530ff218abf59ae021c48823dbb3fab8478c8b1a98b0e378e97413e0c6c85  cmd/oculus/main.go
+a0d9c0e7ecee43f015dbab01b6473d2e7edc1a8c524289c2f9129a987c0392a1  pkg/cli/app.go
+4c563e9351aa21a3bacb326405b8fdde57e558deeba17999054ffd0eb6ed72bf  pkg/kg/builders.go
+08ec8d0276557e9a539c4b5c3b44edb5ac6620f1e8a26aadae435b5fe34cf8c4  pkg/kg/extractor.go
+c023b4a38f086ac0e4cd710beb49f6bb918ca0e7083c6476f539a3f7494d632b  pkg/kg/extractor_test.go
+0c4ea08c922a2e4adde2575f98eff1190318e982b74143ddb571ea234b7bdb3a  pkg/kg/io.go
+9394d4b7a0f87da1206a7551a7907b28df636ec7d3aa78dd032b83c7c2a4e628  pkg/kg/query.go
+83f84b70344a04b5669aa0527e74b3d1905a5a09e394ce400c82ef86ea452bd0  pkg/kg/storage.go
+fb67176a30e8c268925fd26e2f5805730413e644296232932eeb49ef060481e0  pkg/kg/storage_test.go
+

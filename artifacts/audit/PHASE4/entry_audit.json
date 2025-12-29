@@ -1,0 +1,251 @@
+{
+    "audit_id": "phase4-entry-20251219-045954",
+    "audit_type": "phase_entry",
+    "phase": "PHASE4",
+    "run_id": "phase4-entry-20251219-045954",
+    "trace_id": "e7b3c9f2a8d5",
+    "timestamp_utc": "2025-12-19T04:59:54Z",
+    "mode": "SAFE",
+    "policy_profile": [
+        "base",
+        "PHASE4"
+    ],
+    "repo_ref": "HEAD (not a git repo)",
+    "sot": {
+        "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    "summary": {
+        "findings_s0": 0,
+        "findings_s1": 1,
+        "findings_s2": 1,
+        "findings_s3": 0,
+        "gates_block": 0,
+        "gates_pass": 11,
+        "gates_total": 11,
+        "gates_warn": 0,
+        "prerequisites_met": 7,
+        "prerequisites_total": 7
+    },
+    "verdict": "PASS_WITH_WARNINGS",
+    "exit_criteria": [
+        {
+            "criterion": "Phase 3 complete (evidence bundles, PBT working)",
+            "evidence": "Phase 3 closeout: verdict=PASS_WITH_WARNINGS, gates_pass=11/11, exit criteria met",
+            "status": "MET"
+        },
+        {
+            "criterion": "Required SSOT registries in place",
+            "evidence": "ssot/SSOT_INDEX.md, ssot/invariants/INV_INDEX.md (5 invariants), ssot/schemas/SCHEMA_REGISTRY.md exist",
+            "status": "MET"
+        },
+        {
+            "criterion": "Governance artifacts validated",
+            "evidence": "preflight.sh PASS, .antigravity/rules.md exists, phase profiles exist",
+            "status": "MET"
+        },
+        {
+            "criterion": "Determinism proven",
+            "evidence": "check_determinism_fs.sh PASS (CRLF clean, no trailing whitespace)",
+            "status": "MET"
+        },
+        {
+            "criterion": "Secrets scan clean",
+            "evidence": "check_no_secrets.sh PASS (No secret patterns detected)",
+            "status": "MET"
+        },
+        {
+            "criterion": "Evidence directory structure ready",
+            "evidence": "ssot/evidence/ directory exists and is empty (ready for Phase 4 evidence)",
+            "status": "MET"
+        },
+        {
+            "criterion": "PHASE4 profile entry checks",
+            "evidence": "G-SSOT-PATH-EXISTS PASS, G-PREV-BOOTSTRAP-PASS PASS, G-CI-DIR-OPTIONAL (warning only)",
+            "status": "MET"
+        }
+    ],
+    "findings": [
+        {
+            "evidence": {
+                "file": "scripts/phase_gate_audit.sh",
+                "line_range": "523-556",
+                "output": "Traceback: json.decoder.JSONDecodeError: Extra data: line 1 column 37 (char 36)"
+            },
+            "finding_id": "F-ENTRY-001",
+            "fix": [
+                "Review phase_gate_audit.sh JSON report generation logic (lines 523-556)",
+                "Investigate python3 inline JSON report generation",
+                "Test fix: ./scripts/phase_gate_audit.sh \"$SOT\" PHASE4 entry",
+                "Expect: No JSONDecodeError, clean JSON output"
+            ],
+            "impact": "Medium. Scripts complete with COMPLIANT verdict but fail JSON report generation. Does not block Phase 4 entry but should be fixed for evidence quality.",
+            "severity": "S1",
+            "ssot_links": [
+                "scripts/phase_gate_audit.sh:523-556",
+                "scripts/phase_entry.sh (similar issue)"
+            ],
+            "title": "JSON decoding error in phase audit scripts",
+            "verification": [
+                "Fix JSON generation in scripts",
+                "Re-run: ./scripts/phase_gate_audit.sh \"$SOT\" PHASE4 entry",
+                "Verify: exit code 0, no JSONDecodeError, valid JSON output file"
+            ]
+        },
+        {
+            "description": "SSOT_INDEX.md statistics show 'Currently empty' for invariants, but 5 invariants (INV-001 through INV-005) exist in ssot/invariants/ with INV_INDEX.md. Similar issue noted in Phase 3 closeout (F-CLOSEOUT-001).",
+            "evidence": {
+                "file": "ssot/SSOT_INDEX.md",
+                "line_range": "65-70",
+                "output": "Total INV: 0 (Currently empty) — but ssot/invariants/ contains 5 approved invariants"
+            },
+            "finding_id": "F-ENTRY-002",
+            "fix": [
+                "Update ssot/SSOT_INDEX.md to list INV-001 through INV-005",
+                "Update statistics: Total INV from 0 to 5",
+                "Cross-reference with ssot/invariants/INV_INDEX.md for completeness"
+            ],
+            "impact": "Low. Documentation drift, non-blocking. Registry is accurate but index statistics are stale.",
+            "severity": "S2",
+            "ssot_links": [
+                "ssot/SSOT_INDEX.md:65-70",
+                "ssot/invariants/INV_INDEX.md",
+                "artifacts/phase3/closeout_phase3.json (F-CLOSEOUT-001)"
+            ],
+            "title": "SSOT_INDEX.md not updated for Phase 3 invariants",
+            "verification": [
+                "Update SSOT_INDEX.md",
+                "Verify: grep 'INV-001' ssot/SSOT_INDEX.md",
+                "Verify: grep 'Total INV: 5' ssot/SSOT_INDEX.md"
+            ]
+        }
+    ],
+    "gates": [
+        {
+            "description": "SoT contradictions detected",
+            "evidence": "No conflicts between SSOT, PHASES.md, TASKS.md, and Phase 4 deliverables definition",
+            "gate_id": "G-SSOT-CONFLICT",
+            "verdict": "PASS"
+        },
+        {
+            "description": "REQ/ADR/CR linkage",
+            "evidence": "Phase 4 prerequisites traceable to PHASES.md:158-186, TASKS.md:420-509",
+            "gate_id": "G-TRACEABILITY",
+            "verdict": "PASS"
+        },
+        {
+            "description": "No-egress default proven",
+            "evidence": "check_no_secrets.sh PASS, base profile network.enabled=false, no connectors enabled",
+            "gate_id": "G-SEC-NO-EGRESS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "No secret leakage detected",
+            "evidence": "check_no_secrets.sh: No secret patterns detected",
+            "gate_id": "G-SECRETS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Schema/versioning discipline maintained",
+            "evidence": "SCHEMA_REGISTRY exists with KG-SCHEMA-0.1, BLAST-SCHEMA-0.1 from Phase 2",
+            "gate_id": "G-SCHEMA",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Determinism maintained for stable outputs",
+            "evidence": "check_determinism_fs.sh PASS, Phase 3 determinism gates passed",
+            "gate_id": "G-DETERMINISM",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Evidence manifest/checksums present",
+            "evidence": "Phase 3 closeout_evidence_manifest.json present, PBT evidence infrastructure implemented",
+            "gate_id": "G-EVIDENCE",
+            "verdict": "PASS"
+        },
+        {
+            "description": "CR/ADR required where applicable",
+            "evidence": "ADR-001, ADR-002 exist; no breaking changes identified for Phase 4 entry",
+            "gate_id": "G-CHANGE-CONTROL",
+            "verdict": "PASS"
+        },
+        {
+            "description": "SoT document exists and is readable",
+            "evidence": "SoT path verified, sha256 computed: fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+            "gate_id": "G-SSOT-PATH-EXISTS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Bootstrap verification passes",
+            "evidence": "verify_bootstrap.sh (via preflight.sh): BOOTSTRAP_VERIFICATION: PASS",
+            "gate_id": "G-PREV-BOOTSTRAP-PASS",
+            "verdict": "PASS"
+        },
+        {
+            "description": "Phase 3 closure verified",
+            "evidence": "artifacts/phase3/closeout_phase3.json: verdict=PASS_WITH_WARNINGS, phase_status=COMPLETE, all gates passing",
+            "gate_id": "G-PREV-PHASE3-COMPLETE",
+            "verdict": "PASS"
+        }
+    ],
+    "next_actions": [
+        {
+            "action": "Review Phase 4 entry checklist (docs/PHASE4_entry_CHECKLIST.md)",
+            "required": true,
+            "step": 1
+        },
+        {
+            "action": "Fix F-ENTRY-001: JSON parsing error in phase audit scripts",
+            "required": false,
+            "step": 2
+        },
+        {
+            "action": "Fix F-ENTRY-002: Update SSOT_INDEX.md for Phase 3 invariants",
+            "required": false,
+            "step": 3
+        },
+        {
+            "action": "Begin Phase 4 implementation per PHASES.md:158-186 (TASK-040 through TASK-044)",
+            "required": false,
+            "step": 4
+        }
+    ],
+    "phase_status": "READY_FOR_ENTRY",
+    "prerequisites": [
+        {
+            "evidence": "Phase 3 closeout_phase3.json: verdict=PASS_WITH_WARNINGS, all exit criteria met",
+            "prerequisite": "Phase 3 complete (evidence bundles, PBT working)",
+            "status": "MET"
+        },
+        {
+            "evidence": "verify_bootstrap.sh PASS (via preflight.sh); Phase 0 artifacts present",
+            "prerequisite": "Phase 0 complete (G-SSOT-CONFLICT, G-DETERMINISM PASS)",
+            "status": "MET"
+        },
+        {
+            "evidence": "KG-SCHEMA-0.1 exists; Phase 1 artifacts present",
+            "prerequisite": "Phase 1 complete (KG determinism, schema versioning)",
+            "status": "MET"
+        },
+        {
+            "evidence": "BLAST-SCHEMA-0.1 exists; Phase 2 closeout_phase2.json present",
+            "prerequisite": "Phase 2 complete (determinism, schema discipline)",
+            "status": "MET"
+        },
+        {
+            "evidence": "artifacts/sot/sot_index.json, ssot/tests/TEST_INDEX.md, ssot/invariants/, docs/QUALITY_GATES.md all exist",
+            "prerequisite": "Required PHASE4 entry files exist",
+            "status": "MET"
+        },
+        {
+            "evidence": "G-SSOT-PATH-EXISTS PASS, G-PREV-BOOTSTRAP-PASS PASS",
+            "prerequisite": "PHASE4 profile entry checks pass (required gates)",
+            "status": "MET"
+        },
+        {
+            "evidence": "ssot/evidence/ directory exists (currently empty, ready for Phase 4 evidence)",
+            "prerequisite": "Evidence directory structure ready",
+            "status": "MET"
+        }
+    ]
+}

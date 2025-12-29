@@ -1,0 +1,204 @@
+{
+    "run_header": {
+        "run_id": "infra_audit_20251219_002530",
+        "trace_id": "7f3c9a2e1d8b5604",
+        "time_utc": "2025-12-19T00:25:30Z",
+        "mode": "PROPOSE",
+        "sot_path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "repo_ref": "main",
+        "policy_profile": "base + SSOT-driven governance"
+    },
+    "summary": {
+        "findings_total": 8,
+        "findings_by_severity": {
+            "S0": 1,
+            "S1": 2,
+            "S2": 4,
+            "S3": 1
+        },
+        "gates": {
+            "pass": 5,
+            "warn": 2,
+            "block": 3
+        },
+        "verdict": "BLOCKED"
+    },
+    "gates": [
+        {
+            "gate_id": "G-SSOT-CONFLICT",
+            "verdict": "PASS",
+            "evidence": "No contradictions found",
+            "checks": [
+                {
+                    "check_id": "sot_consistency",
+                    "status": "PASS"
+                }
+            ]
+        },
+        {
+            "gate_id": "G-TRACEABILITY",
+            "verdict": "WARN",
+            "message": "Scripts pre-date formal CR process; documenting as baseline"
+        },
+        {
+            "gate_id": "G-SEC-NO-EGRESS",
+            "verdict": "PASS",
+            "evidence": "Scripts are local-only; no network calls detected"
+        },
+        {
+            "gate_id": "G-SECRETS",
+            "verdict": "BLOCK",
+            "message": "F-001: check_no_secrets.sh false positives on pattern definition files",
+            "findings": [
+                "F-001"
+            ]
+        },
+        {
+            "gate_id": "G-SCHEMA",
+            "verdict": "WARN",
+            "message": "Phase profiles exist but lack formal schema documentation",
+            "findings": [
+                "F-004"
+            ]
+        },
+        {
+            "gate_id": "G-DETERMINISM",
+            "verdict": "PASS",
+            "evidence": "Scripts use set -euo pipefail, sorted JSON outputs"
+        },
+        {
+            "gate_id": "G-EVIDENCE",
+            "verdict": "BLOCK",
+            "message": "F-002: Missing scripts/lib/common.sh with standardized evidence helpers",
+            "findings": [
+                "F-002"
+            ]
+        },
+        {
+            "gate_id": "G-CHANGE-CONTROL",
+            "verdict": "PASS",
+            "message": "Baseline establishment (Phase 0 scope)"
+        },
+        {
+            "gate_id": "G-PROFILE-DRIVEN",
+            "verdict": "BLOCK",
+            "message": "F-003: Current implementation has hardcoded gates, not profile-driven",
+            "findings": [
+                "F-003"
+            ]
+        }
+    ],
+    "findings": [
+        {
+            "id": "F-001",
+            "severity": "S1",
+            "title": "Secret scan false positives on pattern definitions",
+            "evidence": "scripts/check_no_secrets.sh:4-9, .antigravity/definitions/secret_patterns.txt",
+            "fix_steps": "Update check_no_secrets.sh to respect ignore file before pattern matching",
+            "ssot_links": [
+                "REQ-NFR-006",
+                "SECURITY_POLICY.md"
+            ]
+        },
+        {
+            "id": "F-002",
+            "severity": "S1",
+            "title": "Missing standardized evidence helpers in lib/common.sh",
+            "evidence": "phase_gate_audit.sh:139-173 embeds evidence logic",
+            "fix_steps": "Create scripts/lib/common.sh with gen_run_header, gen_evidence_manifest helpers",
+            "ssot_links": [
+                "REQ-F-007",
+                "OPERATING_RULES.md",
+                "QUALITY_GATES.md"
+            ]
+        },
+        {
+            "id": "F-003",
+            "severity": "S0",
+            "title": "phase_gate_audit.sh not profile-driven",
+            "evidence": "scripts/phase_gate_audit.sh:98-123 hardcoded gates; phase_profiles/PHASE1.yaml:16-34 not consumed",
+            "fix_steps": "Implement YAML profile parsing to read modes[entry|closeout].checks[] dynamically",
+            "ssot_links": [
+                "User requirement 2",
+                "DOC-01 REQ-F-007",
+                "PHASES.md"
+            ]
+        },
+        {
+            "id": "F-004",
+            "severity": "S2",
+            "title": "Missing phase profile schema documentation",
+            "evidence": "phase_profiles/*.yaml exist but no README.md with schema",
+            "fix_steps": "Create phase_profiles/README.md with schema definition and examples",
+            "ssot_links": [
+                "User deliverable A",
+                "REQ-NFR-005"
+            ]
+        },
+        {
+            "id": "F-005",
+            "severity": "S2",
+            "title": "Scripts lack --help support",
+            "evidence": "grep search shows no --help handling in 37 scripts",
+            "fix_steps": "Add standardized show_help function to scripts/lib/common.sh",
+            "ssot_links": [
+                "User requirement B",
+                "OPERATING_RULES.md"
+            ]
+        },
+        {
+            "id": "F-006",
+            "severity": "S2",
+            "title": "Inconsistent exit codes across scripts",
+            "evidence": "check_determinism_fs.sh:37 exits 1; phase_gate_audit.sh:275-276 exits 2",
+            "fix_steps": "Define EXIT_PASS=0, EXIT_WARN=1, EXIT_BLOCK=2, EXIT_USAGE=3 in common.sh",
+            "ssot_links": [
+                "User requirement B exit codes"
+            ]
+        },
+        {
+            "id": "F-007",
+            "severity": "S2",
+            "title": "No operator documentation for script workflows",
+            "evidence": "scripts/README.md missing workflow diagrams and troubleshooting",
+            "fix_steps": "Enhance scripts/README.md with Mermaid workflows and common failures",
+            "ssot_links": [
+                "User requirement D"
+            ]
+        },
+        {
+            "id": "F-008",
+            "severity": "S3",
+            "title": "base.yaml incomplete",
+            "evidence": "phase_profiles/base.yaml only 12 lines, minimal content",
+            "fix_steps": "Enhance base.yaml with common pre_checks and post_checks",
+            "ssot_links": [
+                "User requirement A"
+            ]
+        }
+    ],
+    "deliverables": {
+        "modified": [
+            ".antigravity/definitions/secret_scan_ignore.txt",
+            "phase_profiles/PHASE1.yaml",
+            "phase_profiles/base.yaml",
+            "scripts/README.md",
+            "scripts/check_determinism_fs.sh",
+            "scripts/check_no_secrets.sh",
+            "scripts/ensure_tools.sh",
+            "scripts/phase_gate_audit.sh",
+            "scripts/preflight.sh",
+            "scripts/verify_bootstrap.sh"
+        ],
+        "new": [
+            "phase_profiles/README.md",
+            "scripts/lib/common.sh"
+        ]
+    },
+    "blockers": [
+        "F-003 (S0): Critical architectural issue — gate runner not profile-driven",
+        "F-001 (S1): Secret scan false positives blocking work",
+        "F-002 (S1): Missing evidence infrastructure"
+    ]
+}

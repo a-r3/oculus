@@ -1,0 +1,206 @@
+version: 1
+format: markdown_preserved
+note: >
+  This file contains Markdown-formatted documentation with severity definitions
+  and examples. Content preserved verbatim for Phase 1 structured conversion.
+raw_content: |
+  # Finding Taxonomy
+
+  ## Overview
+
+  Defines severity levels (S0-S3) for audit findings, security issues, and defects discovered during verification.
+
+  ## Severity Levels
+
+  ### S0 - Critical
+
+  **Definition**: Issues posing immediate risk to correctness, security, or data integrity requiring urgent remediation.
+
+  **Criteria**:
+  - SoT contradictions (precedence violations)
+  - Secret leak risk (actual or imminent)
+  - Unexpected network egress detected
+  - Data loss or corruption risk
+  - Broken release gate (blocking deployment)
+  - Schema contract break without migration path
+  - Critical security vulnerability (exploitable)
+
+  **SLA**: Fix within 24 hours or block deployment
+
+  ---
+
+  ### S1 - High
+
+  **Definition**: Serious issues blocking progress or creating significant technical debt requiring prompt attention.
+
+  **Criteria**:
+  - CI build red (blocking merges)
+  - Missing required CR/ADR for governed changes
+  - Unreproducible builds or evidence
+  - Knowledge Graph integrity issues affecting safety decisions
+  - High-severity security vulnerability (not immediately exploitable)
+  - Missing evidence for gated features
+  - Breaking compatibility without migration docs
+
+  **SLA**: Fix within 1 week or escalate
+
+  ---
+
+  ### S2 - Medium
+
+  **Definition**: Quality issues that degrade experience or create maintenance burden but don't block releases.
+
+  **Criteria**:
+  - Partial feature gaps (non-blocking)
+  - Flaky tests reducing CI reliability
+  - Non-blocking policy gaps
+  - Missing indexes or incomplete templates
+  - Medium-severity security issues (theoretical risk)
+  - Performance degradation (within budget but suboptimal)
+  - Documentation gaps (non-critical)
+
+  **SLA**: Fix within 1 month or accept as tech debt
+
+  ---
+
+  ### S3 - Low
+
+  **Definition**: Minor improvements, cosmetic issues, or optimizations with low impact.
+
+  **Criteria**:
+  - Code style violations
+  - Minor documentation typos
+  - Refactoring opportunities (no behavior change)
+  - Minor UX/UI polish
+  - Nice-to-have features (not in roadmap)
+  - Low-severity security issues (hardening only)
+
+  **SLA**: Fix when convenient or defer
+
+  ---
+
+  ## Required Fields for Findings
+
+  Every finding MUST include:
+
+  ```yaml
+  finding_id: F-###
+  severity: S0|S1|S2|S3
+  title: <concise title>
+  description: <details>
+  evidence:
+    - file_path: <path>
+      line_range: <start-end>
+    - command_output: <snippet>
+  impact: <risk statement>
+  fix:
+    - step: <action>
+    - patch: <diff>
+    - verification: <how to verify>
+  ssot_links:
+    - REQ-F-###
+    - ADR-###
+    - CR-###
+  status: OPEN|IN_PROGRESS|RESOLVED|ACCEPTED_RISK
+  assigned_to: <owner>
+  created_at: <ISO-8601>
+  updated_at: <ISO-8601>
+  ```
+
+  ---
+
+  ## Finding Classification Examples
+
+  ### Example S0 Finding
+
+  ```yaml
+  finding_id: F-001
+  severity: S0
+  title: "Secret found in blast radius report output"
+  description: "AWS access key detected in JSON report exported by blast-radius command"
+  evidence:
+    - file_path: /tmp/blast_output.json
+      pattern: "AKIA[0-9A-Z]{16}"
+  impact: "Credential exposure via report sharing violates no-silent-egress policy"
+  fix:
+    - step: "Implement secret redaction in report generator"
+    - step: "Add secret scanning preflight per DOC-12"
+    - verification: "Run secret scan on sample reports"
+  ssot_links:
+    - REQ-F-073
+    - POL-008
+  status: OPEN
+  ```
+
+  ### Example S1 Finding
+
+  ```yaml
+  finding_id: F-002
+  severity: S1
+  title: "CR-005 missing for schema migration"
+  description: "KG schema v0.2 → v0.3 migration merged without CR despite changing persistence format"
+  evidence:
+    - commit: abc123def
+      files: ["schema/v0.3/nodes.go"]
+  impact: "Policy violation; migration risk unreviewed"
+  fix:
+    - step: "Retroactively create CR-005"
+    - step: "Update CR_INDEX.md"
+    - verification: "CI traceability gate passes"
+  ssot_links:
+    - POL-003
+    - POL-010
+  status: IN_PROGRESS
+  ```
+
+  ### Example S2 Finding
+
+  ```yaml
+  finding_id: F-003
+  severity: S2
+  title: "ADR_INDEX.md missing 2 recent ADRs"
+  description: "ADR-007 and ADR-008 exist but not listed in index"
+  evidence:
+    - file_path: /ssot/architecture/ADR-007-plugin-isolation.md
+    - file_path: /ssot/architecture/ADR-008-pbt-framework.md
+  impact: "Discoverability gap; index completeness requirement violated"
+  fix:
+    - step: "Add entries to ADR_INDEX.md"
+    - verification: "SSOT linter passes"
+  ssot_links:
+    - REQ-F-003
+  status: OPEN
+  ```
+
+  ### Example S3 Finding
+
+  ```yaml
+  finding_id: F-004
+  severity: S3
+  title: "Typo in DOC-05 line 42"
+  description: "Word 'recieve' should be 'receive'"
+  evidence:
+    - file_path: /ssot/docs/DOC-05-requirements.md
+      line_range: 42
+  impact: "Minor readability issue"
+  fix:
+    - step: "Correct typo (TRIVIAL change, no CR needed)"
+    - verification: "Spell check passes"
+  status: OPEN
+  ```
+
+  ---
+
+  ## Mapping to Gates
+
+  | Gate | Typical Severity | Blocking |
+  |------|------------------|----------|
+  | G-SSOT-CONFLICT | S0 | Yes |
+  | G-SECRETS | S0 | Yes |
+  | G-SEC-NO-EGRESS | S0 | Yes |
+  | G-SCHEMA | S1 | Yes |
+  | G-TRACEABILITY | S1 | Yes |
+  | G-EVIDENCE | S1 | Yes |
+  | G-CHANGE-CONTROL | S1 | Yes |
+  | G-DETERMINISM | S1 | Yes |
+  | G-CI-READY | S2 | No (warn) |

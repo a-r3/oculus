@@ -1,0 +1,99 @@
+{
+    "findings": [
+        {
+            "fix_steps": "1. Refactor phase_gate_audit.sh to parse checks: array from phase profile YAML\n2. Use Python YAML parser (PyYAML) with environment variable handoff\n3. Iterate checks and dispatch based on type: field\n4. Remove hardcoded G0-G4 logic",
+            "id": "F-001",
+            "severity": "S2",
+            "ssot_refs": [
+                "docs/QUALITY_GATES.md",
+                "phase_profiles/*.yaml"
+            ],
+            "title": "Hardcoded Gates in phase_gate_audit.sh"
+        },
+        {
+            "fix_steps": "1. Create .antigravity/definitions/secret_scan_ignore.txt\n2. Update check_no_secrets.sh to read ignore file for both rg and grep\n3. Document in scripts/README.md",
+            "id": "F-002",
+            "severity": "S1",
+            "ssot_refs": [
+                "docs/SECURITY_POLICY.md (Secret Detection)",
+                ".anti gravity/definitions/secret_patterns.txt"
+            ],
+            "title": "Secret Scan False Positives from Pattern Libraries"
+        },
+        {
+            "fix_steps": "1. Update verdict calculation to exit 1 for PASS_WITH_WARNINGS\n2. Keep exit 2 for BLOCKED\n3. Document in scripts/README.md",
+            "id": "F-003",
+            "severity": "S2",
+            "ssot_refs": [
+                "docs/QUALITY_GATES.md (Standard Gate Report Format)"
+            ],
+            "title": "Non-Standard Exit Codes"
+        },
+        {
+            "fix_steps": "1. Add SSOT Basis column to Script-by-Script Reference\n2. Cite DOC-IDs for each script\n3. Create table format for readability",
+            "id": "F-004",
+            "severity": "S2",
+            "ssot_refs": [
+                "docs/QUALITY_GATES.md (Required Evidence)",
+                "DOC-01 (Traceability)"
+            ],
+            "title": "Missing SSOT Basis Documentation in README"
+        },
+        {
+            "fix_steps": "Same as F-001 (consolidated finding)",
+            "id": "F-005",
+            "severity": "S2",
+            "ssot_refs": [
+                "phase_profiles/*.yaml"
+            ],
+            "title": "Phase Gate Audit Does Not Read All Gates from Profile"
+        },
+        {
+            "fix_steps": "1. Add Script Inventory appendix to README\n2. Group by category\n3. One-line description + SSOT basis for each",
+            "id": "F-006",
+            "severity": "S3",
+            "ssot_refs": [
+                "User requirement for complete operator README"
+            ],
+            "title": "Missing Inventory of All Scripts in README"
+        },
+        {
+            "fix_steps": "1. Create .antigravity/definitions/secret_scan_ignore.txt template\n2. Document in scripts/README.md and SECURITY_POLICY.md",
+            "id": "F-007",
+            "severity": "S3",
+            "ssot_refs": [
+                "docs/SECURITY_POLICY.md (Secret Detection)"
+            ],
+            "title": "No Secret Scan Ignore File Template"
+        }
+    ],
+    "run_header": {
+        "mode": "EXECUTION",
+        "phase": "scripts_hardening",
+        "policy_profile": "oculus-default",
+        "repo_ref": "not-a-git-repo",
+        "run_id": "scripts_hardening_20251219_001959",
+        "sot_path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "time_utc": "2025-12-19T00:19:59Z",
+        "trace_id": "8a3f7c2b9e1d4056"
+    },
+    "summary": {
+        "deliverables": {
+            "created": 5,
+            "modified": 3
+        },
+        "errors": 0,
+        "findings_by_severity": {
+            "S0": 0,
+            "S1": 1,
+            "S2": 4,
+            "S3": 2
+        },
+        "ok": 7,
+        "scripts_inventoried": 37,
+        "scripts_refactored": 3,
+        "verdict": "COMPLIANT",
+        "warnings": 2
+    }
+}

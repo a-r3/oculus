@@ -1,0 +1,96 @@
+# Base Profile
+
+extends: null  # Base profile - no parent
+
+name: "Base Profile"
+description: "Minimal safe defaults for Oculus bootstrap and basic operation"
+version: "0.1.0"
+
+# Language Support
+# Empty/unknown allowed for bootstrap - no analyzers required yet
+languages:
+  enabled: []
+  future_support:
+    - go
+    - python
+    - javascript
+    - rust
+
+# Network Configuration
+network:
+  enabled: false
+  allowlist: []
+  default_mode: "offline"
+
+# Sandbox Settings
+sandbox:
+  filesystem: "readonly"
+  network: "disabled"
+  execution: "restricted"
+
+# Gate Configuration
+gates:
+  G-SSOT-CONFLICT: BLOCK
+  G-TRACEABILITY: BLOCK
+  G-SEC-NO-EGRESS: BLOCK
+  G-SECRETS: BLOCK
+  G-SCHEMA: BLOCK
+  G-DETERMINISM: BLOCK
+  G-EVIDENCE: BLOCK
+  G-CHANGE-CONTROL: BLOCK
+  G-CI-READY: WARN
+
+# Feature Flags
+features:
+  connectors: false
+  llm: false
+  pbt: false  # Will be enabled in later phases
+  archaeology: false  # Will be enabled in later phases
+  tui: false  # Will be enabled in later phases
+  gatekeeper: false  # Will be enabled in later phases
+
+# Tool Allowlist
+# See .antigravity/definitions/tool_allowlists.yaml for full list
+tools:
+  allowed_categories:
+    - safe_readonly
+    - git_local
+  blocked_categories:
+    - network
+    - destructive
+    - privilege_escalation
+
+# CI Expectations
+ci:
+  required_checks:
+    - ssot_lint
+    - secret_scan
+    - no_egress_test
+  optional_checks:
+    - determinism_snapshot
+    - schema_validation
+
+# Evidence Requirements
+evidence:
+  mandatory_for:
+    - verification_runs
+    - gate_decisions
+  optional_for:
+    - index_operations
+    - queries
+  storage_path: "/ssot/evidence/"
+  manifest_required: true
+  checksums_required: true
+
+# Policy Overrides
+# Base profile has no overrides - strictest settings
+policy:
+  trivial_changes_allowed: true  # Typos, formatting
+  hitl_required_for:
+    - file_deletion
+    - file_moves
+    - patch_application
+    - network_egress
+    - releases
+    - security_changes
+    - contract_changes

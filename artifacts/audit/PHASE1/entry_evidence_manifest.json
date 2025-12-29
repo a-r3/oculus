@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "./docs/oculus/DOC-01 \u2014 SSOT Charter (Single Source of Truth Governance).md",
+      "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/PHASE1.yaml",
+      "sha256": "cb61ad00263704f645b6c42e042bbc1e9c6ceeb05e75569499c524e8575b9893"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/phase_profiles/base.yaml",
+      "sha256": "029775a0cc5e87d9d05f2d690974ac6013dd15dfcfdb2f200c7c42cbe4e2a5af"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/scripts/check_determinism_fs.sh",
+      "sha256": "09c112dad623ab1318681a0110db777aeb8a7374996867a7f67047147d6ef075"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/scripts/check_no_secrets.sh",
+      "sha256": "8673998d7befc472c3ce97aa53df9c4b9155cd20632f89a987ca709e01ae55b6"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/scripts/phase_gate_audit.sh",
+      "sha256": "5acdbff9f2df9b93be94cec43b74e29000ae73db0e141561d92f64dd74eedb0f"
+    },
+    {
+      "path": "/home/oem/Documents/Projects/Docs/Oculus/scripts/verify_bootstrap.sh",
+      "sha256": "6d51984db13cb3b51db706348550a4bcd4ad0bfb2b31804b053877f6f2df7cba"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+    "manifest_id": "phase4-closeout-evidence-manifest",
+    "manifest_version": "1.0",
+    "phase": "PHASE4",
+    "stage": "closeout",
+    "generated_utc": "2025-12-29T13:38:52Z",
+    "run_id": "phase4_closeout_20251229_133852",
+    "trace_id": "p4co_fa1653f8d7c01684",
+    "sot_reference": {
+        "artifact_id": "DOC-01",
+        "path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "size_bytes": 13307
+    },
+    "evidence_files": [
+        {
+            "artifact_id": "CI-WORKFLOW",
+            "path": ".github/workflows/oculus-gate.yml",
+            "sha256": "a203f49156ee271f67f920737f99618cb16f554433d3fbe4debcddf308ca6ac6",
+            "purpose": "GitHub Actions workflow for Oculus gatekeeper CI integration"
+        },
+        {
+            "artifact_id": "NO-EGRESS-TEST",
+            "path": "tests/no_egress_test.go",
+            "sha256": "fa79be945dd12d5abb691144f42756267e5ac6acf8b932a779a3510896e1b2cc",
+            "purpose": "No-egress policy verification test"
+        },
+        {
+            "artifact_id": "PREFLIGHT-SCRIPT",
+            "path": "scripts/preflight.sh",
+            "sha256": "3598d544541b622647bf84d679b7c6ffd8effb34d83f61eded91436436c7fb32",
+            "purpose": "Preflight verification script"
+        },
+        {
+            "artifact_id": "PHASE-GATE-AUDIT-SCRIPT",
+            "path": "scripts/phase_gate_audit.sh",
+            "sha256": "b1fcfa9dc5a4842b852693afd9f4c322534f55d5817df642bb2081261b705f98",
+            "purpose": "Phase gate audit execution script"
+        },
+        {
+            "artifact_id": "SECRETS-CHECK-SCRIPT",
+            "path": "scripts/check_no_secrets.sh",
+            "sha256": "4204d33a6dc6f015c684eed40c6fafabf3e1904fb1c08ded1db6d2bc467d03a4",
+            "purpose": "Secrets detection script"
+        },
+        {
+            "artifact_id": "DETERMINISM-CHECK-SCRIPT",
+            "path": "scripts/check_determinism_fs.sh",
+            "sha256": "f11a785e97cb5e786d3faf1482a6f013ca0fb08b1a08eb1f39a36f499cd8c1b9",
+            "purpose": "Determinism filesystem verification script"
+        },
+        {
+            "artifact_id": "POLICY-CHECKS",
+            "path": "pkg/policy/checks.go",
+            "sha256": "33b360dfc4bc7fe53e2f0e4f9439aed764145564c425d444b598ef95af702c0d",
+            "purpose": "Policy engine check implementations"
+        },
+        {
+            "artifact_id": "POLICY-EVALUATOR",
+            "path": "pkg/policy/evaluator.go",
+            "sha256": "1cf1f791fe6aab3ac4404e4ba5aa917cd69cb19fb4e5a655f1420c066ab5e80b",
+            "purpose": "Policy evaluator core logic"
+        },
+        {
+            "artifact_id": "POLICY-EVALUATOR-TEST",
+            "path": "pkg/policy/evaluator_test.go",
+            "sha256": "b7541f8e9888381b1c49b3870751111db3d9fbeebee4ca876741410f89ce0d1f",
+            "purpose": "Policy evaluator unit tests"
+        },
+        {
+            "artifact_id": "POLICY-PROFILE",
+            "path": "pkg/policy/profile.go",
+            "sha256": "2ef4136ca3e5bc9c41893329d528e5fb613712824e5f97c3ad98d2242d58262e",
+            "purpose": "Policy profile loader"
+        },
+        {
+            "artifact_id": "POLICY-PROFILE-TEST",
+            "path": "pkg/policy/profile_test.go",
+            "sha256": "1fcd61b06b8106e14d9e501868b3a3305e3ba96e9728acdf74ef36c5ef8e12cc",
+            "purpose": "Policy profile unit tests"
+        },
+        {
+            "artifact_id": "POLICY-TYPES",
+            "path": "pkg/policy/types.go",
+            "sha256": "20d85f27003670e8394ec5259a1e670f34af11aaa38bc39cc108039a930aa9f9",
+            "purpose": "Policy engine type definitions"
+        },
+        {
+            "artifact_id": "POLICY-VERDICT",
+            "path": "pkg/policy/verdict.go",
+            "sha256": "01c6d7d08742d2df31b64318ee91ec6dc0b172ba40ba45a5f29ec700c626f58a",
+            "purpose": "Policy verdict computation logic"
+        },
+        {
+            "artifact_id": "REPORT-GENERATOR",
+            "path": "pkg/report/generator.go",
+            "sha256": "c3a415b9e24c110811c790545bdc1840c7221ef742d7a468830a5b5e611a64da",
+            "purpose": "Gate report generator"
+        },
+        {
+            "artifact_id": "REPORT-GENERATOR-TEST",
+            "path": "pkg/report/generator_test.go",
+            "sha256": "3f760274095944b4868b3ede347380193b2a4e383e1e4bbfbe263f6e30ec157f",
+            "purpose": "Gate report generator unit tests"
+        },
+        {
+            "artifact_id": "REPORT-JSON",
+            "path": "pkg/report/json.go",
+            "sha256": "2e229a97dfa84652596e3c6ba14b416c0b4f6dd68a10f1103d61d4e21dc643fd",
+            "purpose": "JSON report serialization"
+        },
+        {
+            "artifact_id": "REPORT-MARKDOWN",
+            "path": "pkg/report/markdown.go",
+            "sha256": "0f92b9737eb541ddd184bc3b04a798488ab013ae6e32a9ce79db3ef6361f1625",
+            "purpose": "Markdown report serialization"
+        },
+        {
+            "artifact_id": "REPORT-TYPES",
+            "path": "pkg/report/types.go",
+            "sha256": "2002e32a2eb028acf83ca024052c35e950b9cd74dddbb8b94df2340cfbd0a536",
+            "purpose": "Report type definitions"
+        }
+    ],
+    "verification_outputs": {
+        "preflight_status": "PASS",
+        "phase_gate_audit_status": "COMPLIANT",
+        "no_egress_test_status": "PASS",
+        "cli_functional_status": "VERIFIED",
+        "schema_registry_status": "CONFIRMED"
+    }
+}

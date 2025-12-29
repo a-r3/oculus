@@ -1,0 +1,36 @@
+{
+    "manifest_id": "phase4-closeout-audit-evidence",
+    "manifest_version": "1.0",
+    "audit_type": "closeout",
+    "phase": "PHASE4",
+    "generated_utc": "2025-12-29T13:38:52Z",
+    "sot_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+    "primary_artifacts": [
+        {
+            "path": "artifacts/phase4/closeout_phase4.json",
+            "purpose": "Closeout report (JSON)",
+            "format": "application/json"
+        },
+        {
+            "path": "artifacts/phase4/closeout_phase4.md",
+            "purpose": "Closeout report (Markdown)",
+            "format": "text/markdown"
+        },
+        {
+            "path": "artifacts/phase4/closeout_evidence_manifest.json",
+            "purpose": "Evidence file manifest with SHA256 hashes",
+            "format": "application/json"
+        },
+        {
+            "path": "artifacts/phase4/closeout_commands_to_run.md",
+            "purpose": "Verification commands for independent audit",
+            "format": "text/markdown"
+        }
+    ],
+    "verification_summary": {
+        "preflight_status": "PASS",
+        "gate_audit_status": "COMPLIANT",
+        "no_egress_test_status": "PASS",
+        "compliance_score": 100
+    }
+}

@@ -1,0 +1,47 @@
+version: 1
+phase_id: PHASE6
+description: "Integrations + offline + migration governance: contracts, schemas, and runbooks must exist."
+
+modes:
+  entry:
+    required_files:
+      - ssot/schemas/SCHEMA_REGISTRY.md
+      - ssot/ops
+      - ssot/runbooks
+      - docs/OPERATING_RULES.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-OPS-DIR-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -d ssot/ops'
+        expected_rc: 0
+        severity_on_fail: S1
+
+      - id: G-RUNBOOKS-DIR-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -d ssot/runbooks'
+        expected_rc: 0
+        severity_on_fail: S1
+
+  closeout:
+    required_files:
+      - ssot/schemas/SCHEMA_REGISTRY.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-SCHEMA-REGISTRY-NOT-EMPTY
+        type: cmd
+        cmd: bash -lc "grep -qE 'v0\\.|Schema|Migration' ssot/schemas/SCHEMA_REGISTRY.md"
+        expected_rc: 0
+        severity_on_fail: S2
+
+      - id: G-RUNBOOK-INDEX-OPTIONAL
+        type: optional_files_exist
+        files:
+          - ssot/runbooks/RUNBOOK_INDEX.md
+        severity_on_fail: S3

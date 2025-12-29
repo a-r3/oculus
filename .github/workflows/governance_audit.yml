@@ -1,0 +1,31 @@
+name: governance-audit
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      SOT_PATH: ./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          python3 --version
+          bash --version
+          sha256sum --version
+          jq --version || true
+
+      - name: Bootstrap verify
+        run: |
+          chmod +x scripts/*.sh || true
+          ./scripts/verify_bootstrap.sh "$SOT_PATH"
+
+      - name: Entry audit PHASE0
+        run: |
+          ./scripts/phase_gate_audit.sh "$SOT_PATH" PHASE0 entry

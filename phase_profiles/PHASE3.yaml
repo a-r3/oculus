@@ -1,0 +1,51 @@
+version: 1
+phase_id: PHASE3
+description: "Correctness & Verification subsystem: invariants registry + test inventory + deterministic checks."
+
+modes:
+  entry:
+    required_dirs:
+      - ssot/invariants
+    required_files:
+      - artifacts/sot/sot_index.json
+      - ssot/tests/TEST_INDEX.md
+      - docs/QUALITY_GATES.md
+      - .antigravity/definitions/finding_taxonomy.yaml
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-PREV-BOOTSTRAP-PASS
+        type: cmd
+        cmd: ./scripts/verify_bootstrap.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "BOOTSTRAP_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+
+      - id: G-INVARIANTS-DIR-EXISTS
+        type: cmd
+        cmd: bash -lc 'test -d ssot/invariants'
+        expected_rc: 0
+        severity_on_fail: S1
+
+  closeout:
+    required_files:
+      - ssot/tests/TEST_INDEX.md
+      - docs/QUALITY_GATES.md
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+
+      - id: G-TEST-INDEX-NOT-EMPTY
+        type: cmd
+        cmd: bash -lc "grep -qE '^\\|\\s*TEST-' ssot/tests/TEST_INDEX.md || grep -qE 'TEST-' ssot/tests/TEST_INDEX.md"
+        expected_rc: 0
+        severity_on_fail: S2
+
+      - id: G-QUALITY-GATES-REFERS-DETERMINISM
+        type: cmd
+        cmd: bash -lc "grep -qi 'determinism' docs/QUALITY_GATES.md"
+        expected_rc: 0
+        severity_on_fail: S2

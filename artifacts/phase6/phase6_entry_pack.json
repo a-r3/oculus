@@ -1,0 +1,47 @@
+{
+    "artifact_id": "phase6_entry_pack",
+    "entry_audit_ref": "artifacts/audit/PHASE6/entry_audit.json",
+    "phase": "PHASE6",
+    "phase5_closure_verified": {
+        "closeout_audit": "artifacts/audit/PHASE5/closeout_audit.json",
+        "closeout_pack": "artifacts/phase5/closeout_phase5.json",
+        "verdict": "COMPLIANT"
+    },
+    "readiness": {
+        "findings_count": {
+            "S0": 0,
+            "S1": 0,
+            "S2": 1,
+            "S3": 0
+        },
+        "gates": {
+            "G-CHANGE-CONTROL": "PASS",
+            "G-DETERMINISM": "PASS",
+            "G-EVIDENCE": "PASS",
+            "G-SCHEMA": "PASS",
+            "G-SEC-NO-EGRESS": "PASS",
+            "G-SECRETS": "PASS",
+            "G-SSOT-CONFLICT": "PASS",
+            "G-TRACEABILITY": "PASS",
+            "PHASE5-CLOSURE": "PASS"
+        },
+        "scaffolding": {
+            "migration_docs_path": "ssot/ops/ (empty, needs README.md placeholder)",
+            "packaging_path": "NOT_FOUND (needs scripts/packaging_stub.sh)",
+            "runbooks_path": "ssot/runbooks/ (empty, needs README.md placeholder)",
+            "sbom_path": "NOT_FOUND (needs scripts/sbom_stub.sh)",
+            "vuln_scan_path": "NOT_FOUND (needs scripts/vuln_scan_stub.sh)"
+        },
+        "verdict": "PASS_WITH_WARNINGS"
+    },
+    "run_header": {
+        "mode": "SAFE",
+        "phase": "PHASE6",
+        "repo_ref": "main",
+        "run_id": "entry_phase6_20251229_145515",
+        "sot_hash_sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7",
+        "sot_path": "./docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+        "time_utc": "2025-12-29T14:55:15Z",
+        "trace_id": "phase6_entry_trace"
+    }
+}

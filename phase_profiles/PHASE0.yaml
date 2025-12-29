@@ -1,0 +1,72 @@
+version: 1
+phase_id: PHASE0
+description: "Phase 0 (Bootstrap) governance control-plane must exist and be parseable."
+
+modes:
+  entry:
+    required_dirs:
+      - ssot
+      - .antigravity
+      - docs
+      - artifacts/sot
+    required_files:
+      - artifacts/sot/sot_index.json
+      - artifacts/sot/sot_index.md
+      - docs/ROADMAP.md
+      - docs/PHASES.md
+      - docs/TASKS.md
+      - docs/QUALITY_GATES.md
+      - docs/SECURITY_POLICY.md
+      - docs/OPERATING_RULES.md
+      - .antigravity/rules.md
+      - .antigravity/definitions/tool_allowlists.yaml
+      - .antigravity/definitions/finding_taxonomy.yaml
+      - .antigravity/definitions/audit_requirements.yaml
+    checks:
+      - id: G-SSOT-PATH-EXISTS
+        type: sot_exists
+        severity_on_fail: S0
+      - id: G-YAML-PARSE
+        type: yaml_parse
+        files:
+          - .antigravity/definitions/tool_allowlists.yaml
+          - .antigravity/definitions/finding_taxonomy.yaml
+          - .antigravity/definitions/audit_requirements.yaml
+        severity_on_fail: S1
+      - id: G-SOT-INDEX-JSON-PARSE
+        type: json_parse
+        files:
+          - artifacts/sot/sot_index.json
+        severity_on_fail: S1
+      - id: G-SOT-INDEX-CANON
+        type: json_canonical_jq
+        files:
+          - artifacts/sot/sot_index.json
+        severity_on_fail: S2
+      - id: G-MD-H1
+        type: md_has_h1
+        files:
+          - artifacts/sot/sot_index.md
+          - docs/ROADMAP.md
+          - docs/PHASES.md
+          - docs/TASKS.md
+          - docs/QUALITY_GATES.md
+          - docs/SECURITY_POLICY.md
+          - docs/OPERATING_RULES.md
+        severity_on_fail: S3
+      - id: G-BOOTSTRAP-VERIFY
+        type: cmd
+        cmd: ./scripts/verify_bootstrap.sh "$SOT"
+        expected_rc: 0
+        expect_stdout_regex: "BOOTSTRAP_VERIFICATION:\\s+PASS"
+        severity_on_fail: S1
+
+  closeout:
+    inherit_from: entry
+    checks:
+      - id: G-BOOTSTRAP-PROOFPACK-OPTIONAL
+        type: optional_files_exist
+        files:
+          - artifacts/phase0/commands_ran.md
+          - artifacts/phase0/evidence_manifest.json
+        severity_on_fail: S3

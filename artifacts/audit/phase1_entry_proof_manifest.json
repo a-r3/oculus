@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "artifacts/audit/commands_ran_phase1_entry.md",
+      "sha256": "8025b954d12e8f1c1b68efd6fc374e0955fa9b5b288789d74470da8a3e85cf26"
+    },
+    {
+      "path": "artifacts/audit/phase1_entry_audit.json",
+      "sha256": "dc01ca8e87a95925650e76a56e631032047df0ff7344b0989d7066ec62bc0de7"
+    },
+    {
+      "path": "artifacts/audit/phase1_entry_audit.md",
+      "sha256": "9478f797bd30f6d1993497c18ae4b49a0f71a1a8c674620e23b0d5e165f9f00f"
+    },
+    {
+      "path": "artifacts/audit/phase1_entry_evidence_manifest.json",
+      "sha256": "1d1cad4026a1f649505e327bc70397b1164ca2e09c85d7eaabec3fd5e49c3627"
+    },
+    {
+      "path": "docs/PHASE1_ENTRY_CHECKLIST.md",
+      "sha256": "42aaffd610977b72cc93a2b77e9e79b29032f7c36e415ee0f6c747c1e8d9e757"
+    }
+  ],
+  "source": {
+    "path": "docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md",
+    "sha256": "fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7"
+  }
+}

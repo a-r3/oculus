@@ -1,0 +1,26 @@
+]633;E;} > artifacts/phase2/closeout_evidence_manifest.txt;e24e8471-3822-474f-ae6c-4a9e8a3080a7]633;C# Phase 2 Evidence Manifest
+
+Generated: 2025-12-19T03:26:56Z
+
+## SoT & Governance
+fa1653f8d7c0168415571e9e61106e45f9e1229f86f05bdaa0f5a95c1bf1cea7  docs/oculus/DOC-01 — SSOT Charter (Single Source of Truth Governance).md
+5c5664d2c0e1afd6184571f011b2019a158792c7652d9f666e52017b6ff0740a  docs/PHASES.md
+2c4e3125be78698a1bcac66907ba48e086ebcce077a76b584bef7edde3ee7572  docs/QUALITY_GATES.md
+
+## Phase 2 Source Code
+801385a7c1f479fc45c9d8455e5b032f7e09638173757b074d9b6854d6c44be5  pkg/blast/blast.go
+c3ca87ffd406c3c74321ae6e5b85a2b8918504e762ac85fdb3eaeaa38ab39f76  pkg/blast/blast_test.go
+77e9da6b62a43c527abf05edc623feb42b95691396a3d06c5a65a3f9915a18d2  pkg/blast/snapshot_test.go
+054923cba0b23cecd9f29b2b2df4ba06d95ca161fbf62957c623883ac5543ff2  pkg/tui/model.go
+
+## Phase 2 Schemas
+92bd2309cf7c23cff0a22789a644825a35e88981aebdaf400178a984f9175a39  ssot/schemas/BLAST-SCHEMA-0.1.md
+dee80acdbea23f4c9bb8ac5c11d56605dbc0ef99fd95e700621e97216ce95965  ssot/schemas/SCHEMA_REGISTRY.md
+
+## Test Artifacts
+73659ffb66036ffdc6a70c6cfca1b204ca53b01a8ed9bbef90be6a31867143b0  pkg/blast/testdata/fixtures/simple_chain.json
+025b72f2dda7873a11ccc8daa23442c7239b3a95c4666767ed7f977986e30bce  pkg/blast/testdata/snapshots/simple_chain_backward_depth5.json
+e0bcb28c62520e361783c8b33a379020296fcdba01096cf41bb53605ee0e2e21  pkg/blast/testdata/snapshots/simple_chain_forward_depth5.json
+
+## Binary
+ebf25a70cfe31eda80a2500160d86f1f7f1805206677772b7b3b3a378c4cbd5f  bin/oculus
